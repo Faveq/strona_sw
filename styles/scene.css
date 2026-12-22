@@ -12,8 +12,8 @@ body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background-color: var(--bg-eve-bottom);
-  color: var(--ink-on-dark);
+  background-color: var(--table-fallback);
+  color: var(--ink-primary);
   font-family: var(--font-serif);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -22,107 +22,17 @@ body {
 body {
   position: relative;
   min-height: 100dvh;
-  background:
+  background-color: var(--table-fallback);
+  background-image:
     radial-gradient(
-      circle at 50% 42%,
-      rgba(104, 52, 92, 0.34) 0%,
-      rgba(26, 44, 36, 0.25) 42%,
-      rgba(9, 15, 13, 0.82) 100%
+      circle at 42% 32%,
+      rgba(255, 251, 244, 0.42) 0%,
+      rgba(244, 232, 215, 0.12) 56%,
+      rgba(138, 106, 78, 0.22) 100%
     ),
-    linear-gradient(
-      168deg,
-      var(--bg-eve-top) 0%,
-      var(--bg-eve-mid) 52%,
-      var(--bg-eve-bottom) 100%
-    );
-}
-
-/* Soft warm Christmas fairy-light bokeh in background */
-.bokeh-layer {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  overflow: hidden;
-}
-
-.bokeh-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(18px);
-  opacity: 0.45;
-  animation: bokehFloat 9s ease-in-out infinite alternate;
-}
-
-.bokeh-orb--1 {
-  width: 120px;
-  height: 120px;
-  top: 12%;
-  right: 8%;
-  background: radial-gradient(circle, rgba(246, 206, 126, 0.62) 0%, rgba(246, 206, 126, 0) 72%);
-  animation-duration: 10s;
-}
-
-.bokeh-orb--2 {
-  width: 150px;
-  height: 150px;
-  top: 24%;
-  left: 4%;
-  background: radial-gradient(circle, rgba(164, 98, 150, 0.48) 0%, rgba(164, 98, 150, 0) 72%);
-  animation-duration: 12s;
-  animation-delay: -3s;
-}
-
-.bokeh-orb--3 {
-  width: 95px;
-  height: 95px;
-  bottom: 22%;
-  left: 12%;
-  background: radial-gradient(circle, rgba(248, 214, 144, 0.52) 0%, rgba(248, 214, 144, 0) 72%);
-  animation-duration: 8.5s;
-  animation-delay: -5s;
-}
-
-.bokeh-orb--4 {
-  width: 135px;
-  height: 135px;
-  bottom: 14%;
-  right: 10%;
-  background: radial-gradient(circle, rgba(236, 184, 102, 0.44) 0%, rgba(236, 184, 102, 0) 72%);
-  animation-duration: 11s;
-  animation-delay: -2s;
-}
-
-.bokeh-orb--5 {
-  width: 72px;
-  height: 72px;
-  top: 52%;
-  right: 18%;
-  background: radial-gradient(circle, rgba(255, 224, 158, 0.42) 0%, rgba(255, 224, 158, 0) 72%);
-  animation-duration: 9.5s;
-  animation-delay: -4s;
-}
-
-@keyframes bokehFloat {
-  0% {
-    transform: translate3d(0, 0, 0) scale(0.95);
-    opacity: 0.34;
-  }
-  100% {
-    transform: translate3d(8px, -10px, 0) scale(1.08);
-    opacity: 0.56;
-  }
-}
-
-/* Subtle organic winter grain over backdrop */
-.paper-grain {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 2;
-  opacity: 0.14;
-  mix-blend-mode: soft-light;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+    url("../assets/table-oak.webp");
+  background-size: cover;
+  background-position: center;
 }
 
 .snow-canvas {
@@ -131,32 +41,70 @@ body {
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 5;
+  z-index: 6;
 }
 
-/* Rich illustrated spruce boughs framing opposite corners */
-.corner-botanical {
+/* =========================================================
+   Real Photographic Flat-Lay Christmas Table Decorations
+   ========================================================= */
+.flatlay-decor {
   position: fixed;
+  inset: 0;
   pointer-events: none;
-  z-index: 3;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.decor-item {
+  position: absolute;
   height: auto;
   user-select: none;
   -webkit-user-drag: none;
-  filter: drop-shadow(0 12px 22px rgba(4, 8, 6, 0.55));
+  filter: drop-shadow(0 8px 14px rgba(54, 34, 18, 0.28));
 }
 
-.corner-botanical--top-left {
-  top: calc(-26px + var(--safe-top) * 0.2);
-  left: -28px;
-  width: clamp(152px, 39vw, 204px);
+/* Top-left real spruce bough + real pinecones + plum glass bauble */
+.decor-spruce-tl {
+  top: calc(-32px + var(--safe-top) * 0.2);
+  left: -34px;
+  width: clamp(195px, 52vw, 260px);
+  transform: scaleX(-1) rotate(-14deg);
 }
 
-.corner-botanical--bottom-right {
-  bottom: calc(-46px + var(--safe-bottom) * 0.2);
-  right: -42px;
-  width: clamp(148px, 38vw, 196px);
-  transform: rotate(180deg);
-  opacity: 0.9;
+.decor-pinecones-tl {
+  top: calc(-6px + var(--safe-top) * 0.2);
+  left: -10px;
+  width: clamp(92px, 24vw, 124px);
+  transform: rotate(12deg);
+}
+
+.decor-bauble-tl {
+  top: calc(44px + var(--safe-top) * 0.2);
+  left: 64px;
+  width: clamp(54px, 14vw, 72px);
+  transform: rotate(-16deg);
+}
+
+/* Bottom-right real spruce bough + red snowflake bauble + plum bauble */
+.decor-spruce-br {
+  bottom: calc(-38px + var(--safe-bottom) * 0.2);
+  right: -36px;
+  width: clamp(185px, 48vw, 245px);
+  transform: rotate(168deg);
+}
+
+.decor-bauble-red-br {
+  bottom: calc(14px + var(--safe-bottom) * 0.2);
+  right: 8px;
+  width: clamp(64px, 16vw, 82px);
+  transform: rotate(14deg);
+}
+
+.decor-bauble-plum-br {
+  bottom: calc(-8px + var(--safe-bottom) * 0.2);
+  right: 68px;
+  width: clamp(48px, 12.5vw, 64px);
+  transform: rotate(-22deg);
 }
 
 /* Main mobile-first stage */
@@ -169,9 +117,9 @@ body {
   margin: 0 auto;
   padding:
     calc(18px + var(--safe-top))
-    calc(20px + var(--safe-right))
+    calc(16px + var(--safe-right))
     calc(22px + var(--safe-bottom))
-    calc(20px + var(--safe-left));
+    calc(16px + var(--safe-left));
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -181,9 +129,9 @@ body {
 .stage-header {
   width: 100%;
   text-align: right;
-  padding-top: 12px;
-  padding-right: 2px;
-  min-height: 32px;
+  padding-top: 10px;
+  padding-right: 4px;
+  min-height: 30px;
   transition: opacity 420ms var(--ease-paper), transform 420ms var(--ease-paper);
 }
 
@@ -191,11 +139,11 @@ body {
   margin: 0;
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  letter-spacing: 0.22em;
+  font-weight: 700;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--gold-bright);
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
-  opacity: 0.92;
+  color: var(--plum-main);
+  text-shadow: 0 1px 0 rgba(255, 250, 242, 0.75);
 }
 
 .stage[data-state="revealed"] .stage-header {
@@ -215,30 +163,30 @@ body {
 
 .stage-footer {
   width: 100%;
-  min-height: 92px;
-  padding-bottom: 24px;
+  min-height: 86px;
+  padding-bottom: 18px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  gap: 10px;
+  gap: 8px;
 }
 
 .stage-hint {
   margin: 0;
-  max-width: 78%;
-  padding: 6px 14px;
+  max-width: 74%;
+  padding: 7px 16px;
   border-radius: 999px;
-  background: rgba(14, 21, 18, 0.52);
-  border: 1px solid rgba(242, 207, 131, 0.2);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: rgba(252, 248, 239, 0.84);
+  border: 1px solid rgba(97, 44, 88, 0.22);
+  box-shadow: 0 4px 12px rgba(58, 38, 22, 0.12);
   font-family: var(--font-mono);
   font-size: 0.68rem;
+  font-weight: 700;
   line-height: 1.4;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
-  color: var(--ink-on-dark);
+  color: var(--plum-deep);
   text-align: center;
   transition: opacity 320ms var(--ease-paper), transform 320ms var(--ease-paper);
 }

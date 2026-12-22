@@ -20,15 +20,15 @@ const DEFAULT_CONFIG = Object.freeze({
     gatesTime: "15:00",
     venue: "Lotnisko Gdynia-Kosakowo",
     city: "Gdynia",
-    details: "2 BILETY • WSTĘP CAŁODNIOWY",
-    serial: "OPNR-2027-0701-01",
+    details: "WSTĘP CAŁODNIOWY",
+    serials: ["OPNR-27-0701-01", "OPNR-27-0701-02"],
     badgeText: "GDYNIA 2027",
   },
   wishes: {
     heading: "Wesołych Świąt!",
     paragraphs: [
       "W środku zimy przesyłam Ci kawałek najcieplejszego letniego wieczoru nad morzem.",
-      "Już nie mogę się doczekać tego dnia na Open'erze — pełnego muzyki i dobrej energii.",
+      "Już nie mogę się doczekać tego dnia na Open'erze — pełnego muzyki, słońca i dobrej energii.",
     ],
     signature: "— Bartek",
   },
@@ -46,6 +46,22 @@ function cleanOptionalText(value, fallback = "") {
   return value.trim();
 }
 
+function normalizeSerials(srcTicket) {
+  if (Array.isArray(srcTicket.serials)) {
+    const cleaned = srcTicket.serials
+      .filter((s) => typeof s === "string")
+      .map((s) => s.trim())
+      .filter(Boolean);
+    if (cleaned.length >= 2) return cleaned.slice(0, 2);
+    if (cleaned.length === 1) return [cleaned[0], `${cleaned[0]}-2`];
+  }
+  if (typeof srcTicket.serial === "string" && srcTicket.serial.trim()) {
+    const base = srcTicket.serial.trim();
+    return [base, `${base}-2`];
+  }
+  return [...DEFAULT_CONFIG.ticket.serials];
+}
+
 export function normalizeGiftConfig(raw) {
   const src = raw && typeof raw === "object" ? raw : {};
   const srcTicket =
@@ -59,6 +75,8 @@ export function normalizeGiftConfig(raw) {
         .map((p) => p.trim())
         .filter(Boolean)
     : [];
+
+  const serials = normalizeSerials(srcTicket);
 
   return {
     recipientName: cleanText(src.recipientName, DEFAULT_CONFIG.recipientName),
@@ -91,7 +109,8 @@ export function normalizeGiftConfig(raw) {
       venue: cleanText(srcTicket.venue, DEFAULT_CONFIG.ticket.venue),
       city: cleanText(srcTicket.city, DEFAULT_CONFIG.ticket.city),
       details: cleanText(srcTicket.details, DEFAULT_CONFIG.ticket.details),
-      serial: cleanText(srcTicket.serial, DEFAULT_CONFIG.ticket.serial),
+      serial: serials[0],
+      serials,
       badgeText: cleanText(
         srcTicket.badgeText ?? srcTicket.stampText,
         DEFAULT_CONFIG.ticket.badgeText

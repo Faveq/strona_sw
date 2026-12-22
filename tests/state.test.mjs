@@ -77,6 +77,7 @@ describe("normalizeGiftConfig", () => {
     assert.equal(cfg.ticket.festivalName, "OPEN'ER FESTIVAL");
     assert.equal(cfg.ticket.passType, "1-DAY TICKET");
     assert.ok(cfg.ticket.headliner.length > 0);
+    assert.equal(cfg.ticket.serials.length, 2);
     assert.ok(cfg.wishes.paragraphs.length > 0);
   });
 

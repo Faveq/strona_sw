@@ -6,16 +6,13 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#15251F" />
+    <meta name="theme-color" content="#E7DAC7" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta
-      name="apple-mobile-web-app-status-bar-style"
-      content="black-translucent"
-    />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23602D57'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23F2CF83' stroke-opacity='0.5' stroke-width='2'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-size='26' fill='%23F9F3E7'%3E%E2%98%85%3C/text%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23612C58'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23F5ECDC' stroke-opacity='0.5' stroke-width='2'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-size='26' fill='%23FCF8EF'%3E%E2%98%85%3C/text%3E%3C/svg%3E"
     />
     <title>Świąteczna niespodzianka</title>
 
@@ -32,33 +29,48 @@
     <link rel="stylesheet" href="./styles/ticket.css" />
   </head>
   <body>
-    <!-- Warm cozy Christmas tree fairy lights bokeh -->
-    <div class="bokeh-layer" aria-hidden="true">
-      <span class="bokeh-orb bokeh-orb--1"></span>
-      <span class="bokeh-orb bokeh-orb--2"></span>
-      <span class="bokeh-orb bokeh-orb--3"></span>
-      <span class="bokeh-orb bokeh-orb--4"></span>
-      <span class="bokeh-orb bokeh-orb--5"></span>
+    <!-- Real flat-lay photographic Christmas decor resting on the sunlit oak table -->
+    <div class="flatlay-decor" aria-hidden="true">
+      <img
+        src="./assets/photo-spruce-1.webp"
+        alt=""
+        class="decor-item decor-spruce-tl"
+        decoding="async"
+      />
+      <img
+        src="./assets/photo-pinecones.webp"
+        alt=""
+        class="decor-item decor-pinecones-tl"
+        decoding="async"
+      />
+      <img
+        src="./assets/photo-bauble-plum.webp"
+        alt=""
+        class="decor-item decor-bauble-tl"
+        decoding="async"
+      />
+
+      <img
+        src="./assets/photo-spruce-2.webp"
+        alt=""
+        class="decor-item decor-spruce-br"
+        decoding="async"
+      />
+      <img
+        src="./assets/photo-bauble-plum.webp"
+        alt=""
+        class="decor-item decor-bauble-plum-br"
+        decoding="async"
+      />
+      <img
+        src="./assets/photo-bauble-red.webp"
+        alt=""
+        class="decor-item decor-bauble-red-br"
+        decoding="async"
+      />
     </div>
 
-    <div class="paper-grain" aria-hidden="true"></div>
     <canvas class="snow-canvas" id="snow-canvas" aria-hidden="true"></canvas>
-
-    <!-- Bespoke vintage painted Christmas spruce boughs with baubles & pinecone -->
-    <img
-      src="./assets/spruce-corner.webp"
-      alt=""
-      class="corner-botanical corner-botanical--top-left"
-      aria-hidden="true"
-      decoding="async"
-    />
-    <img
-      src="./assets/spruce-corner.webp"
-      alt=""
-      class="corner-botanical corner-botanical--bottom-right"
-      aria-hidden="true"
-      decoding="async"
-    />
 
     <main class="stage" id="stage" data-state="sealed">
       <header class="stage-header">
@@ -66,21 +78,42 @@
       </header>
 
       <section class="stage-center" aria-label="Świąteczny prezent">
-        <!-- Festive vintage envelope (sealed -> opening -> peek) -->
+        <!-- Vintage cotton envelope (sealed -> opening -> peek) -->
         <div class="envelope-wrapper" id="envelope-wrapper">
           <div class="envelope">
             <div class="envelope-lining" aria-hidden="true"></div>
 
-            <!-- Vibrant Open'er ticket peeking out from the starry green envelope -->
+            <!-- Compact slim horizontal Open'er ticket + paperclipped wishes card peeking out -->
             <button
               type="button"
               class="envelope-peek-ticket"
               id="peek-ticket"
-              aria-label="Wyciągnij bilet na Open'er Festival z koperty"
+              aria-label="Wyciągnij dwa bilety na Open'er Festival i kartkę z życzeniami"
             >
-              <span class="peek-festival" data-field="ticket-festival"></span>
-              <span class="peek-artist" data-field="ticket-headliner"></span>
-              <span class="peek-pill">Wyciągnij ↑</span>
+              <span class="peek-wishes-edge" aria-hidden="true"></span>
+              <img
+                src="./assets/photo-paperclip.webp"
+                alt=""
+                class="peek-paperclip"
+                aria-hidden="true"
+              />
+              <span class="peek-slim-ticket">
+                <span class="peek-slim-main">
+                  <span
+                    class="peek-festival"
+                    data-field="ticket-festival"
+                  ></span>
+                  <span
+                    class="peek-artist"
+                    data-field="ticket-headliner"
+                  ></span>
+                  <span class="peek-meta" data-field="ticket-peek-meta"></span>
+                </span>
+                <span class="peek-slim-stub">
+                  <span class="peek-pull-arrow" aria-hidden="true">↑</span>
+                  <span class="peek-pull-text">Wyciągnij</span>
+                </span>
+              </span>
             </button>
 
             <div class="envelope-pocket" aria-hidden="true">
@@ -117,7 +150,7 @@
             </div>
 
             <img
-              src="./assets/seal-sprig.webp"
+              src="./assets/photo-sprig.webp"
               alt=""
               class="envelope-seal-sprig"
               aria-hidden="true"
@@ -137,7 +170,7 @@
                 <defs>
                   <radialGradient id="waxGrad" cx="35%" cy="30%" r="70%">
                     <stop offset="0%" stop-color="#8F4980" />
-                    <stop offset="52%" stop-color="#602D57" />
+                    <stop offset="52%" stop-color="#612C58" />
                     <stop offset="100%" stop-color="#3C1635" />
                   </radialGradient>
                 </defs>
@@ -170,190 +203,263 @@
           </div>
         </div>
 
-        <!-- Full revealed vertical Open'er 1-Day Ticket (front) + Vintage Christmas Wishes (back) -->
+        <!-- Revealed Clipped Bundle:
+             Front = 2 slim horizontal Open'er tickets stacked + wishes card clipped behind
+             Back  = Full warm Christmas wishes card held by paperclip -->
         <div class="ticket-stage" id="ticket-stage">
           <div
             class="ticket-card"
             id="ticket-card"
             role="region"
-            aria-label="Bilet jednodniowy Open'er Festival i życzenia świąteczne"
+            aria-label="Dwa bilety na Open'er Festival i spięta spinaczem kartka z życzeniami"
           >
-            <!-- FRONT: Vibrant Summer Sunset Open'er Festival 1-Day Pass -->
-            <article
-              class="ticket-face ticket-face--front"
-              aria-label="Awers biletu na Open'er Festival"
+            <!-- FRONT: Two slim horizontal Open'er tickets + clipped wishes backing -->
+            <div
+              class="bundle-face bundle-face--front"
+              aria-label="Dwa bilety Open'er Festival"
             >
-              <svg
-                class="opener-art-bg"
-                viewBox="0 0 360 540"
-                fill="none"
-                preserveAspectRatio="none"
+              <div class="clipped-wishes-backing" aria-hidden="true">
+                <span
+                  class="backing-peek-top"
+                  data-field="wishes-heading"
+                ></span>
+                <span class="backing-peek-bottom">Życzenia z tyłu ↻</span>
+              </div>
+
+              <img
+                src="./assets/photo-paperclip.webp"
+                alt=""
+                class="bundle-paperclip"
                 aria-hidden="true"
-              >
-                <circle
-                  cx="290"
-                  cy="120"
-                  r="140"
-                  stroke="rgba(255,220,160,0.45)"
-                  stroke-width="1"
-                />
-                <circle
-                  cx="290"
-                  cy="120"
-                  r="195"
-                  stroke="rgba(255,220,160,0.22)"
-                  stroke-width="1"
-                />
-                <path
-                  d="M0 370 Q90 345 180 370 T360 365"
-                  stroke="rgba(255,255,255,0.28)"
-                  stroke-width="1.2"
-                />
-                <path
-                  d="M0 392 Q90 368 180 392 T360 388"
-                  stroke="rgba(255,255,255,0.18)"
-                  stroke-width="1.2"
-                />
-              </svg>
+              />
 
-              <div class="opener-shell">
-                <div class="opener-main">
-                  <div class="opener-top-bar">
-                    <span
-                      class="opener-brand"
-                      data-field="ticket-festival"
-                    ></span>
-                    <span
-                      class="opener-pass-pill"
-                      data-field="ticket-pass-type"
-                    ></span>
-                  </div>
-
-                  <div class="opener-hero">
-                    <span
-                      class="opener-badge"
-                      data-field="ticket-badge"
-                    ></span>
-                    <h1
-                      class="opener-headliner"
-                      data-field="ticket-headliner"
-                    ></h1>
-                    <p
-                      class="opener-day-label"
-                      data-field="ticket-day-label"
-                    ></p>
-                  </div>
-
-                  <div class="opener-grid">
-                    <div class="opener-field">
-                      <span class="opener-field-label">Data</span>
-                      <span
-                        class="opener-field-value"
-                        data-field="ticket-date"
-                      ></span>
-                    </div>
-                    <div class="opener-field">
-                      <span class="opener-field-label">Otwarcie bram</span>
-                      <span
-                        class="opener-field-value"
-                        data-field="ticket-time"
-                      ></span>
-                    </div>
-                    <div class="opener-field opener-field--full">
-                      <span class="opener-field-label">Miejsce</span>
-                      <span
-                        class="opener-field-value"
-                        data-field="ticket-location"
-                      ></span>
-                    </div>
-                    <div class="opener-field opener-field--full">
-                      <span class="opener-field-label">Karnet</span>
-                      <span
-                        class="opener-field-value opener-field-value--accent"
-                        data-field="ticket-details"
-                      ></span>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="ticket-perforation" aria-hidden="true">
-                  <span class="ticket-notch ticket-notch--left"></span>
-                  <span class="ticket-notch ticket-notch--right"></span>
-                </div>
-
-                <div class="opener-stub">
-                  <div class="opener-serial-wrap">
-                    <span class="opener-serial-caption">Pass pamiątkowy</span>
-                    <span
-                      class="opener-serial"
-                      data-field="ticket-serial"
-                    ></span>
-                  </div>
+              <div class="tickets-stack">
+                <!-- SLIM TICKET #1 -->
+                <article class="slim-ticket slim-ticket--1">
                   <svg
-                    class="ticket-barcode"
-                    viewBox="0 0 92 26"
-                    fill="#FFFFFF"
+                    class="slim-ticket-art"
+                    viewBox="0 0 360 150"
+                    fill="none"
+                    preserveAspectRatio="none"
                     aria-hidden="true"
                   >
-                    <rect x="0" y="0" width="2" height="26" />
-                    <rect x="4" y="0" width="1" height="26" />
-                    <rect x="7" y="0" width="3" height="26" />
-                    <rect x="13" y="0" width="1.5" height="26" />
-                    <rect x="17" y="0" width="2.5" height="26" />
-                    <rect x="22" y="0" width="1" height="26" />
-                    <rect x="26" y="0" width="3.5" height="26" />
-                    <rect x="32" y="0" width="1.5" height="26" />
-                    <rect x="36" y="0" width="1" height="26" />
-                    <rect x="40" y="0" width="3" height="26" />
-                    <rect x="46" y="0" width="2" height="26" />
-                    <rect x="51" y="0" width="1" height="26" />
-                    <rect x="54" y="0" width="2.5" height="26" />
-                    <rect x="59" y="0" width="1.5" height="26" />
-                    <rect x="64" y="0" width="3" height="26" />
-                    <rect x="70" y="0" width="1" height="26" />
-                    <rect x="74" y="0" width="2" height="26" />
-                    <rect x="79" y="0" width="3.5" height="26" />
-                    <rect x="85" y="0" width="1.5" height="26" />
-                    <rect x="89" y="0" width="3" height="26" />
+                    <circle
+                      cx="240"
+                      cy="30"
+                      r="74"
+                      stroke="rgba(255,225,165,0.55)"
+                      stroke-width="1"
+                    />
+                    <path
+                      d="M0 112 Q90 98 180 112 T360 108"
+                      stroke="rgba(255,255,255,0.3)"
+                      stroke-width="1"
+                    />
                   </svg>
-                </div>
-              </div>
-            </article>
 
-            <!-- BACK: Warm Vintage Christmas Postcard Wishes -->
-            <article
-              class="ticket-face ticket-face--back"
-              aria-label="Rewers z życzeniami świątecznymi"
-            >
-              <div class="wishes-frame">
-                <div class="wishes-header">
-                  <img
-                    src="./assets/seal-sprig.webp"
-                    alt=""
-                    class="wishes-sprig"
+                  <div class="slim-main">
+                    <div class="slim-top-row">
+                      <span
+                        class="slim-brand"
+                        data-field="ticket-festival"
+                      ></span>
+                      <span
+                        class="slim-pass-badge"
+                        data-field="ticket-pass-type"
+                      ></span>
+                    </div>
+
+                    <div class="slim-hero">
+                      <h1
+                        class="slim-headliner"
+                        data-field="ticket-headliner"
+                      ></h1>
+                      <p class="slim-day" data-field="ticket-day-label"></p>
+                    </div>
+
+                    <div class="slim-meta-row">
+                      <span
+                        class="slim-meta-venue"
+                        data-field="ticket-venue"
+                      ></span>
+                      <span
+                        class="slim-meta-date"
+                        data-field="ticket-date-time"
+                      ></span>
+                    </div>
+                  </div>
+
+                  <div class="slim-stub">
+                    <span class="stub-notch stub-notch--top"></span>
+                    <span class="stub-notch stub-notch--bottom"></span>
+                    <span class="stub-num">BILET 1/2</span>
+                    <svg
+                      class="stub-barcode"
+                      viewBox="0 0 58 54"
+                      fill="#FFFFFF"
+                      aria-hidden="true"
+                    >
+                      <rect x="0" y="0" width="58" height="2" />
+                      <rect x="0" y="4" width="58" height="1" />
+                      <rect x="0" y="7" width="58" height="3" />
+                      <rect x="0" y="12" width="58" height="1.5" />
+                      <rect x="0" y="16" width="58" height="2.5" />
+                      <rect x="0" y="21" width="58" height="1" />
+                      <rect x="0" y="24" width="58" height="3.5" />
+                      <rect x="0" y="30" width="58" height="1.5" />
+                      <rect x="0" y="34" width="58" height="2" />
+                      <rect x="0" y="38" width="58" height="1" />
+                      <rect x="0" y="41" width="58" height="3" />
+                      <rect x="0" y="46" width="58" height="1.5" />
+                      <rect x="0" y="50" width="58" height="2.5" />
+                    </svg>
+                    <span
+                      class="stub-serial"
+                      data-field="ticket-serial-1"
+                    ></span>
+                  </div>
+                </article>
+
+                <!-- SLIM TICKET #2 -->
+                <article class="slim-ticket slim-ticket--2">
+                  <svg
+                    class="slim-ticket-art"
+                    viewBox="0 0 360 150"
+                    fill="none"
+                    preserveAspectRatio="none"
                     aria-hidden="true"
-                  />
-                  <p class="wishes-kicker">✦ Kilka słów od serca ✦</p>
-                  <h2
-                    class="wishes-heading"
-                    data-field="wishes-heading"
-                  ></h2>
-                </div>
+                  >
+                    <circle
+                      cx="60"
+                      cy="125"
+                      r="74"
+                      stroke="rgba(255,225,165,0.45)"
+                      stroke-width="1"
+                    />
+                    <path
+                      d="M0 38 Q90 24 180 38 T360 34"
+                      stroke="rgba(255,255,255,0.26)"
+                      stroke-width="1"
+                    />
+                  </svg>
 
-                <div class="wishes-body" id="wishes-body"></div>
+                  <div class="slim-main">
+                    <div class="slim-top-row">
+                      <span
+                        class="slim-brand"
+                        data-field="ticket-festival"
+                      ></span>
+                      <span
+                        class="slim-pass-badge"
+                        data-field="ticket-pass-type"
+                      ></span>
+                    </div>
 
-                <div class="wishes-footer">
-                  <span
-                    class="wishes-date-note"
-                    data-field="postmark-date"
-                  ></span>
-                  <p
-                    class="wishes-signature"
-                    data-field="wishes-signature"
-                  ></p>
-                </div>
+                    <div class="slim-hero">
+                      <p
+                        class="slim-headliner"
+                        data-field="ticket-headliner"
+                      ></p>
+                      <p class="slim-day" data-field="ticket-day-label"></p>
+                    </div>
+
+                    <div class="slim-meta-row">
+                      <span
+                        class="slim-meta-venue"
+                        data-field="ticket-venue"
+                      ></span>
+                      <span
+                        class="slim-meta-date"
+                        data-field="ticket-date-time"
+                      ></span>
+                    </div>
+                  </div>
+
+                  <div class="slim-stub">
+                    <span class="stub-notch stub-notch--top"></span>
+                    <span class="stub-notch stub-notch--bottom"></span>
+                    <span class="stub-num">BILET 2/2</span>
+                    <svg
+                      class="stub-barcode"
+                      viewBox="0 0 58 54"
+                      fill="#FFFFFF"
+                      aria-hidden="true"
+                    >
+                      <rect x="0" y="0" width="58" height="3" />
+                      <rect x="0" y="5" width="58" height="1" />
+                      <rect x="0" y="8" width="58" height="2" />
+                      <rect x="0" y="13" width="58" height="3.5" />
+                      <rect x="0" y="19" width="58" height="1" />
+                      <rect x="0" y="22" width="58" height="2.5" />
+                      <rect x="0" y="27" width="58" height="1.5" />
+                      <rect x="0" y="31" width="58" height="3" />
+                      <rect x="0" y="36" width="58" height="1" />
+                      <rect x="0" y="39" width="58" height="2" />
+                      <rect x="0" y="43" width="58" height="3" />
+                      <rect x="0" y="48" width="58" height="1.5" />
+                      <rect x="0" y="51" width="58" height="2" />
+                    </svg>
+                    <span
+                      class="stub-serial"
+                      data-field="ticket-serial-2"
+                    ></span>
+                  </div>
+                </article>
               </div>
-            </article>
+            </div>
+
+            <!-- BACK: Clipped Christmas Wishes Postcard (with Open'er ticket edges peeking behind) -->
+            <div
+              class="bundle-face bundle-face--back"
+              aria-label="Kartka z życzeniami świątecznymi"
+            >
+              <div
+                class="back-ticket-peek back-ticket-peek--1"
+                aria-hidden="true"
+              ></div>
+              <div
+                class="back-ticket-peek back-ticket-peek--2"
+                aria-hidden="true"
+              ></div>
+
+              <img
+                src="./assets/photo-paperclip.webp"
+                alt=""
+                class="bundle-paperclip bundle-paperclip--back"
+                aria-hidden="true"
+              />
+
+              <article class="wishes-card">
+                <div class="wishes-frame">
+                  <div class="wishes-header">
+                    <img
+                      src="./assets/photo-sprig.webp"
+                      alt=""
+                      class="wishes-sprig"
+                      aria-hidden="true"
+                    />
+                    <p class="wishes-kicker">✦ Kilka słów od serca ✦</p>
+                    <h2
+                      class="wishes-heading"
+                      data-field="wishes-heading"
+                    ></h2>
+                  </div>
+
+                  <div class="wishes-body" id="wishes-body"></div>
+
+                  <div class="wishes-footer">
+                    <span
+                      class="wishes-date-note"
+                      data-field="postmark-date"
+                    ></span>
+                    <p
+                      class="wishes-signature"
+                      data-field="wishes-signature"
+                    ></p>
+                  </div>
+                </div>
+              </article>
+            </div>
           </div>
         </div>
       </section>

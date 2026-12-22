@@ -1,8 +1,8 @@
 import { STATES, createGiftMachine, normalizeGiftConfig } from "./state.js";
 import { startSnowfall } from "./snow.js";
 
-const FLAP_OPEN_MS = 680;
-const SWIPE_THRESHOLD_PX = 42;
+const FLAP_OPEN_MS = 700;
+const SWIPE_THRESHOLD_PX = 40;
 const TAP_SLOP_PX = 10;
 
 function setFieldText(fieldName, text) {
@@ -24,15 +24,17 @@ function hydrateContent(config) {
   setFieldText("ticket-pass-type", config.ticket.passType);
   setFieldText("ticket-headliner", config.ticket.headliner);
   setFieldText("ticket-day-label", config.ticket.dayLabel);
-  setFieldText("ticket-badge", config.ticket.badgeText);
-  setFieldText("ticket-date", config.ticket.date);
-  setFieldText("ticket-time", config.ticket.gatesTime);
+  setFieldText("ticket-venue", config.ticket.venue);
   setFieldText(
-    "ticket-location",
-    `${config.ticket.venue}, ${config.ticket.city}`
+    "ticket-date-time",
+    `${config.ticket.date} • ${config.ticket.gatesTime}`
   );
-  setFieldText("ticket-details", config.ticket.details);
-  setFieldText("ticket-serial", config.ticket.serial);
+  setFieldText(
+    "ticket-peek-meta",
+    `${config.ticket.date} • ${config.ticket.city} • 2 bilety`
+  );
+  setFieldText("ticket-serial-1", config.ticket.serials[0]);
+  setFieldText("ticket-serial-2", config.ticket.serials[1]);
 
   setFieldText("wishes-heading", config.wishes.heading);
   setFieldText("wishes-signature", config.wishes.signature);
@@ -84,7 +86,7 @@ function init() {
     stage.dataset.state = state;
     ticketCard.classList.toggle("is-flipped", flipped);
     btnFlip.setAttribute("aria-pressed", String(flipped));
-    btnFlip.textContent = flipped ? "Wróć do biletu" : "Odwróć — życzenia";
+    btnFlip.textContent = flipped ? "Wróć do biletów" : "Odwróć — życzenia";
 
     if (hint) {
       if (state === STATES.SEALED) {
@@ -92,18 +94,18 @@ function init() {
       } else if (state === STATES.OPENING) {
         hint.textContent = "Otwieranie koperty...";
       } else if (state === STATES.PEEK) {
-        hint.textContent = "Przesuń w górę lub dotknij biletu";
+        hint.textContent = "Przesuń w górę lub dotknij biletów";
       }
     }
 
     if (liveRegion) {
       if (state === STATES.PEEK) {
         liveRegion.textContent =
-          "Koperta otwarta. Dotknij biletu lub przesuń go w górę, aby go wyjąć.";
+          "Koperta otwarta. Dotknij biletów lub przesuń je w górę, aby je wyjąć.";
       } else if (state === STATES.REVEALED) {
         liveRegion.textContent = flipped
-          ? "Wyświetlono rewers biletu z życzeniami świątecznymi."
-          : `Odsłonięto bilet na ${config.ticket.festivalName}: ${config.ticket.headliner}.`;
+          ? "Wyświetlono kartkę z życzeniami świątecznymi przypiętą z tyłu."
+          : `Odsłonięto dwa bilety na ${config.ticket.festivalName}: ${config.ticket.headliner}.`;
       }
     }
   }
@@ -127,7 +129,7 @@ function init() {
     }, delay);
   });
 
-  // Upward swipe + tap support for pulling the peeking ticket out
+  // Upward swipe + tap support for pulling the clipped bundle out
   let dragStartY = null;
   let dragDeltaY = 0;
 
@@ -170,7 +172,7 @@ function init() {
     }
   });
 
-  // Flip between front ticket & back wishes (guarded against scroll drags)
+  // Flip entire clipped bundle between 2 tickets (front) & wishes card (back)
   btnFlip.addEventListener("click", () => {
     machine.toggleFlip();
   });
@@ -194,7 +196,6 @@ function init() {
     }
   });
 
-  // Subtle holographic/paper sheen on pointer move
   ticketCard.addEventListener(
     "pointermove",
     (event) => {
