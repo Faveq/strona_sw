@@ -1,5 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import vm from "node:vm";
 import {
   STATES,
   createGiftMachine,
@@ -100,5 +102,23 @@ describe("normalizeGiftConfig", () => {
       "Pierwszy akapit",
       "Drugi akapit",
     ]);
+  });
+});
+
+describe("gift.config.js", () => {
+  it("defines a valid window.GIFT_CONFIG object", () => {
+    const source = readFileSync(
+      new URL("../gift.config.js", import.meta.url),
+      "utf8"
+    );
+    const sandbox = { window: {} };
+    vm.runInNewContext(source, sandbox);
+
+    assert.ok(sandbox.window.GIFT_CONFIG);
+    const cfg = normalizeGiftConfig(sandbox.window.GIFT_CONFIG);
+    assert.ok(cfg.envelopeNote.length > 0);
+    assert.ok(cfg.ticket.artist.length > 0);
+    assert.ok(cfg.ticket.date.length > 0);
+    assert.ok(cfg.wishes.paragraphs.length >= 1);
   });
 });
