@@ -6,20 +6,23 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#E9E0D2" />
+    <meta name="theme-color" content="#15251F" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%235B2C52'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23F7F1E5' stroke-opacity='0.35' stroke-width='2'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-size='26' fill='%23F7F1E5'%3E%E2%98%85%3C/text%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23602D57'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23F2CF83' stroke-opacity='0.5' stroke-width='2'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-size='26' fill='%23F9F3E7'%3E%E2%98%85%3C/text%3E%3C/svg%3E"
     />
     <title>Świąteczna niespodzianka</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Courier+Prime:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Courier+Prime:wght@400;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap"
       rel="stylesheet"
     />
 
@@ -29,109 +32,54 @@
     <link rel="stylesheet" href="./styles/ticket.css" />
   </head>
   <body>
+    <!-- Warm cozy Christmas tree fairy lights bokeh -->
+    <div class="bokeh-layer" aria-hidden="true">
+      <span class="bokeh-orb bokeh-orb--1"></span>
+      <span class="bokeh-orb bokeh-orb--2"></span>
+      <span class="bokeh-orb bokeh-orb--3"></span>
+      <span class="bokeh-orb bokeh-orb--4"></span>
+      <span class="bokeh-orb bokeh-orb--5"></span>
+    </div>
+
     <div class="paper-grain" aria-hidden="true"></div>
     <canvas class="snow-canvas" id="snow-canvas" aria-hidden="true"></canvas>
 
-    <!-- Vintage botanical spruce sprigs (top-left and mirrored bottom-right) -->
-    <svg
+    <!-- Bespoke vintage painted Christmas spruce boughs with baubles & pinecone -->
+    <img
+      src="./assets/spruce-corner.webp"
+      alt=""
       class="corner-botanical corner-botanical--top-left"
-      viewBox="0 0 240 200"
-      fill="none"
       aria-hidden="true"
-    >
-      <!-- Main woody stems -->
-      <path
-        d="M-4 6 C46 32, 102 58, 182 88"
-        stroke="#27392E"
-        stroke-width="2.6"
-        stroke-linecap="round"
-      />
-      <path
-        d="M14 -4 C40 46, 62 92, 92 152"
-        stroke="#27392E"
-        stroke-width="2.2"
-        stroke-linecap="round"
-      />
-      <!-- Soft organic spruce needles (back layer) -->
-      <g stroke="#2B4034" stroke-width="1.6" stroke-linecap="round" opacity="0.85">
-        <path d="M22 20 Q44 6 62 2 M40 29 Q64 14 84 8 M58 38 Q84 22 106 16 M78 47 Q104 32 128 26 M98 56 Q124 41 148 36 M118 65 Q144 51 168 48 M140 73 Q162 62 184 60" />
-        <path d="M26 24 Q14 48 8 66 M44 33 Q32 58 26 76 M64 42 Q52 68 46 86 M84 51 Q72 76 68 94 M104 60 Q94 84 90 100 M126 68 Q116 90 114 106 M148 76 Q140 96 138 110" />
-        <path d="M24 22 Q6 36 -4 48 M36 44 Q16 58 4 72 M48 66 Q28 82 14 96 M60 88 Q40 104 28 118 M72 110 Q54 126 42 138" />
-        <path d="M30 34 Q54 28 74 28 M42 56 Q68 50 88 52 M54 78 Q80 74 100 76 M66 100 Q92 98 110 102 M78 122 Q100 122 116 126" />
-      </g>
-      <!-- Highlight needles (front layer) -->
-      <g stroke="#446050" stroke-width="1.35" stroke-linecap="round" opacity="0.9">
-        <path d="M31 24 Q50 14 68 11 M49 33 Q70 22 92 18 M68 42 Q90 31 114 27 M88 51 Q110 40 134 36 M110 60 Q132 50 154 47 M132 69 Q152 60 174 58" />
-        <path d="M35 28 Q26 48 22 64 M54 37 Q44 58 40 74 M74 46 Q65 66 60 82 M94 55 Q86 74 82 88 M116 64 Q108 82 106 94" />
-        <path d="M30 32 Q16 44 8 56 M42 54 Q26 68 18 80 M54 76 Q38 90 30 102 M66 98 Q52 112 44 124" />
-        <path d="M36 44 Q58 40 76 42 M48 66 Q70 62 88 66 M60 88 Q82 86 98 90" />
-      </g>
-      <!-- Plum winter berries with subtle specular dots -->
-      <circle cx="84" cy="46" r="4.8" fill="#5B2C52" />
-      <circle cx="82.5" cy="44.5" r="1.2" fill="#E8D2E2" opacity="0.65" />
-      <circle cx="93" cy="54" r="4" fill="#7D5378" />
-      <circle cx="91.8" cy="52.8" r="1" fill="#F2E4EE" opacity="0.6" />
-      <circle cx="77" cy="56" r="3.6" fill="#4C2144" />
-      <circle cx="52" cy="82" r="4.2" fill="#5B2C52" />
-      <circle cx="50.8" cy="80.6" r="1.1" fill="#E8D2E2" opacity="0.6" />
-      <circle cx="60" cy="90" r="3.4" fill="#7D5378" />
-    </svg>
-
-    <svg
+      decoding="async"
+    />
+    <img
+      src="./assets/spruce-corner.webp"
+      alt=""
       class="corner-botanical corner-botanical--bottom-right"
-      viewBox="0 0 240 200"
-      fill="none"
       aria-hidden="true"
-    >
-      <path
-        d="M-4 6 C46 32, 102 58, 182 88"
-        stroke="#27392E"
-        stroke-width="2.6"
-        stroke-linecap="round"
-      />
-      <path
-        d="M14 -4 C40 46, 62 92, 92 152"
-        stroke="#27392E"
-        stroke-width="2.2"
-        stroke-linecap="round"
-      />
-      <g stroke="#2B4034" stroke-width="1.6" stroke-linecap="round" opacity="0.85">
-        <path d="M22 20 Q44 6 62 2 M40 29 Q64 14 84 8 M58 38 Q84 22 106 16 M78 47 Q104 32 128 26 M98 56 Q124 41 148 36 M118 65 Q144 51 168 48 M140 73 Q162 62 184 60" />
-        <path d="M26 24 Q14 48 8 66 M44 33 Q32 58 26 76 M64 42 Q52 68 46 86 M84 51 Q72 76 68 94 M104 60 Q94 84 90 100 M126 68 Q116 90 114 106" />
-        <path d="M24 22 Q6 36 -4 48 M36 44 Q16 58 4 72 M48 66 Q28 82 14 96 M60 88 Q40 104 28 118" />
-        <path d="M30 34 Q54 28 74 28 M42 56 Q68 50 88 52 M54 78 Q80 74 100 76" />
-      </g>
-      <g stroke="#446050" stroke-width="1.35" stroke-linecap="round" opacity="0.9">
-        <path d="M31 24 Q50 14 68 11 M49 33 Q70 22 92 18 M68 42 Q90 31 114 27 M88 51 Q110 40 134 36 M110 60 Q132 50 154 47" />
-        <path d="M35 28 Q26 48 22 64 M54 37 Q44 58 40 74 M74 46 Q65 66 60 82 M94 55 Q86 74 82 88" />
-        <path d="M30 32 Q16 44 8 56 M42 54 Q26 68 18 80 M54 76 Q38 90 30 102" />
-      </g>
-      <circle cx="84" cy="46" r="4.8" fill="#5B2C52" />
-      <circle cx="82.5" cy="44.5" r="1.2" fill="#E8D2E2" opacity="0.65" />
-      <circle cx="93" cy="54" r="4" fill="#7D5378" />
-      <circle cx="77" cy="56" r="3.6" fill="#4C2144" />
-    </svg>
+      decoding="async"
+    />
 
     <main class="stage" id="stage" data-state="sealed">
       <header class="stage-header">
-        <p class="stage-eyebrow" id="stage-eyebrow">Przesyłka świąteczna</p>
+        <p class="stage-eyebrow" id="stage-eyebrow">✦ Przesyłka świąteczna ✦</p>
       </header>
 
       <section class="stage-center" aria-label="Świąteczny prezent">
-        <!-- Envelope (sealed -> opening -> peek) -->
+        <!-- Festive vintage envelope (sealed -> opening -> peek) -->
         <div class="envelope-wrapper" id="envelope-wrapper">
           <div class="envelope">
             <div class="envelope-lining" aria-hidden="true"></div>
 
-            <!-- Peeking top of the concert ticket -->
+            <!-- Vibrant Open'er ticket peeking out from the starry green envelope -->
             <button
               type="button"
               class="envelope-peek-ticket"
               id="peek-ticket"
-              aria-label="Wyciągnij bilet z koperty"
+              aria-label="Wyciągnij bilet na Open'er Festival z koperty"
             >
-              <span class="peek-label" data-field="ticket-label"></span>
-              <span class="peek-artist" data-field="ticket-artist"></span>
+              <span class="peek-festival" data-field="ticket-festival"></span>
+              <span class="peek-artist" data-field="ticket-headliner"></span>
               <span class="peek-pill">Wyciągnij ↑</span>
             </button>
 
@@ -148,35 +96,15 @@
               <div class="envelope-flap-back"></div>
             </div>
 
+            <div class="envelope-ribbon" aria-hidden="true"></div>
+
             <div class="envelope-postage" aria-hidden="true">
               <div class="envelope-stamp">
-                <svg viewBox="0 0 36 44" width="34" height="42" fill="none">
-                  <rect
-                    x="1.5"
-                    y="1.5"
-                    width="33"
-                    height="41"
-                    stroke="#5B2C52"
-                    stroke-width="1"
-                    opacity="0.55"
-                  />
-                  <path
-                    d="M18 9 L21 17 L29 17.5 L22.5 22.5 L24.5 30.5 L18 26 L11.5 30.5 L13.5 22.5 L7 17.5 L15 17 Z"
-                    fill="#7D5378"
-                    opacity="0.72"
-                  />
-                  <text
-                    x="18"
-                    y="39"
-                    text-anchor="middle"
-                    font-family="Courier New, monospace"
-                    font-size="5"
-                    fill="#5B2C52"
-                    letter-spacing="1"
-                  >
-                    24.12
-                  </text>
-                </svg>
+                <img
+                  src="./assets/christmas-stamp.webp"
+                  alt=""
+                  class="envelope-stamp-img"
+                />
               </div>
 
               <div class="envelope-postmark">
@@ -187,6 +115,13 @@
                 <span class="postmark-date" data-field="postmark-date"></span>
               </div>
             </div>
+
+            <img
+              src="./assets/seal-sprig.webp"
+              alt=""
+              class="envelope-seal-sprig"
+              aria-hidden="true"
+            />
 
             <button
               type="button"
@@ -201,9 +136,9 @@
               >
                 <defs>
                   <radialGradient id="waxGrad" cx="35%" cy="30%" r="70%">
-                    <stop offset="0%" stop-color="#854577" />
-                    <stop offset="52%" stop-color="#5B2C52" />
-                    <stop offset="100%" stop-color="#3E1837" />
+                    <stop offset="0%" stop-color="#8F4980" />
+                    <stop offset="52%" stop-color="#602D57" />
+                    <stop offset="100%" stop-color="#3C1635" />
                   </radialGradient>
                 </defs>
                 <path
@@ -215,7 +150,7 @@
                   cy="50"
                   r="33"
                   fill="none"
-                  stroke="rgba(247, 232, 224, 0.28)"
+                  stroke="rgba(242, 207, 131, 0.36)"
                   stroke-width="2"
                 />
                 <circle
@@ -223,7 +158,7 @@
                   cy="50"
                   r="29"
                   fill="none"
-                  stroke="rgba(35, 10, 29, 0.35)"
+                  stroke="rgba(35, 10, 29, 0.38)"
                   stroke-width="1.5"
                 />
               </svg>
@@ -235,65 +170,106 @@
           </div>
         </div>
 
-        <!-- Full revealed vertical ticket + 3D wishes postcard back -->
+        <!-- Full revealed vertical Open'er 1-Day Ticket (front) + Vintage Christmas Wishes (back) -->
         <div class="ticket-stage" id="ticket-stage">
           <div
             class="ticket-card"
             id="ticket-card"
             role="region"
-            aria-label="Bilet koncertowy i życzenia świąteczne"
+            aria-label="Bilet jednodniowy Open'er Festival i życzenia świąteczne"
           >
-            <!-- FRONT: Vintage Concert Ticket -->
+            <!-- FRONT: Vibrant Summer Sunset Open'er Festival 1-Day Pass -->
             <article
               class="ticket-face ticket-face--front"
-              aria-label="Awers biletu"
+              aria-label="Awers biletu na Open'er Festival"
             >
-              <div class="ticket-frame">
-                <div class="ticket-main">
-                  <div class="ticket-top-meta">
-                    <span class="ticket-ornament" aria-hidden="true">✦</span>
-                    <span data-field="ticket-label"></span>
-                    <span class="ticket-ornament" aria-hidden="true">✦</span>
-                  </div>
+              <svg
+                class="opener-art-bg"
+                viewBox="0 0 360 540"
+                fill="none"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <circle
+                  cx="290"
+                  cy="120"
+                  r="140"
+                  stroke="rgba(255,220,160,0.45)"
+                  stroke-width="1"
+                />
+                <circle
+                  cx="290"
+                  cy="120"
+                  r="195"
+                  stroke="rgba(255,220,160,0.22)"
+                  stroke-width="1"
+                />
+                <path
+                  d="M0 370 Q90 345 180 370 T360 365"
+                  stroke="rgba(255,255,255,0.28)"
+                  stroke-width="1.2"
+                />
+                <path
+                  d="M0 392 Q90 368 180 392 T360 388"
+                  stroke="rgba(255,255,255,0.18)"
+                  stroke-width="1.2"
+                />
+              </svg>
 
-                  <div class="ticket-artist-block">
-                    <h1 class="ticket-artist" data-field="ticket-artist"></h1>
-                    <p
-                      class="ticket-subtitle"
-                      data-field="ticket-subtitle"
-                    ></p>
+              <div class="opener-shell">
+                <div class="opener-main">
+                  <div class="opener-top-bar">
                     <span
-                      class="ticket-stamp"
-                      data-field="ticket-stamp"
+                      class="opener-brand"
+                      data-field="ticket-festival"
+                    ></span>
+                    <span
+                      class="opener-pass-pill"
+                      data-field="ticket-pass-type"
                     ></span>
                   </div>
 
-                  <div class="ticket-grid">
-                    <div class="ticket-field">
-                      <span class="ticket-field-label">Data</span>
+                  <div class="opener-hero">
+                    <span
+                      class="opener-badge"
+                      data-field="ticket-badge"
+                    ></span>
+                    <h1
+                      class="opener-headliner"
+                      data-field="ticket-headliner"
+                    ></h1>
+                    <p
+                      class="opener-day-label"
+                      data-field="ticket-day-label"
+                    ></p>
+                  </div>
+
+                  <div class="opener-grid">
+                    <div class="opener-field">
+                      <span class="opener-field-label">Data</span>
                       <span
-                        class="ticket-field-value"
+                        class="opener-field-value"
                         data-field="ticket-date"
                       ></span>
                     </div>
-                    <div class="ticket-field">
-                      <span class="ticket-field-label">Godzina</span>
+                    <div class="opener-field">
+                      <span class="opener-field-label">Otwarcie bram</span>
                       <span
-                        class="ticket-field-value"
+                        class="opener-field-value"
                         data-field="ticket-time"
                       ></span>
                     </div>
-                    <div class="ticket-field ticket-field--full">
-                      <span class="ticket-field-label">Miejsce</span>
+                    <div class="opener-field opener-field--full">
+                      <span class="opener-field-label">Miejsce</span>
                       <span
-                        class="ticket-field-value"
+                        class="opener-field-value"
                         data-field="ticket-location"
                       ></span>
                     </div>
-                    <div class="ticket-field ticket-field--full">
-                      <span class="ticket-field-label">Wstęp</span>
+                    <div class="opener-field opener-field--full">
+                      <span class="opener-field-label">Karnet</span>
                       <span
-                        class="ticket-field-value ticket-field-value--accent"
+                        class="opener-field-value opener-field-value--accent"
                         data-field="ticket-details"
                       ></span>
                     </div>
@@ -305,54 +281,58 @@
                   <span class="ticket-notch ticket-notch--right"></span>
                 </div>
 
-                <div class="ticket-stub">
-                  <div class="ticket-serial-wrap">
-                    <span class="ticket-serial-caption"
-                      >Odcinek pamiątkowy</span
-                    >
+                <div class="opener-stub">
+                  <div class="opener-serial-wrap">
+                    <span class="opener-serial-caption">Pass pamiątkowy</span>
                     <span
-                      class="ticket-serial"
+                      class="opener-serial"
                       data-field="ticket-serial"
                     ></span>
                   </div>
                   <svg
                     class="ticket-barcode"
-                    viewBox="0 0 92 28"
-                    fill="#2B2226"
+                    viewBox="0 0 92 26"
+                    fill="#FFFFFF"
                     aria-hidden="true"
                   >
-                    <rect x="0" y="0" width="2" height="28" />
-                    <rect x="4" y="0" width="1" height="28" />
-                    <rect x="7" y="0" width="3" height="28" />
-                    <rect x="13" y="0" width="1.5" height="28" />
-                    <rect x="17" y="0" width="2.5" height="28" />
-                    <rect x="22" y="0" width="1" height="28" />
-                    <rect x="26" y="0" width="3.5" height="28" />
-                    <rect x="32" y="0" width="1.5" height="28" />
-                    <rect x="36" y="0" width="1" height="28" />
-                    <rect x="40" y="0" width="3" height="28" />
-                    <rect x="46" y="0" width="2" height="28" />
-                    <rect x="51" y="0" width="1" height="28" />
-                    <rect x="54" y="0" width="2.5" height="28" />
-                    <rect x="59" y="0" width="1.5" height="28" />
-                    <rect x="64" y="0" width="3" height="28" />
-                    <rect x="70" y="0" width="1" height="28" />
-                    <rect x="74" y="0" width="2" height="28" />
-                    <rect x="79" y="0" width="3.5" height="28" />
-                    <rect x="85" y="0" width="1.5" height="28" />
-                    <rect x="89" y="0" width="3" height="28" />
+                    <rect x="0" y="0" width="2" height="26" />
+                    <rect x="4" y="0" width="1" height="26" />
+                    <rect x="7" y="0" width="3" height="26" />
+                    <rect x="13" y="0" width="1.5" height="26" />
+                    <rect x="17" y="0" width="2.5" height="26" />
+                    <rect x="22" y="0" width="1" height="26" />
+                    <rect x="26" y="0" width="3.5" height="26" />
+                    <rect x="32" y="0" width="1.5" height="26" />
+                    <rect x="36" y="0" width="1" height="26" />
+                    <rect x="40" y="0" width="3" height="26" />
+                    <rect x="46" y="0" width="2" height="26" />
+                    <rect x="51" y="0" width="1" height="26" />
+                    <rect x="54" y="0" width="2.5" height="26" />
+                    <rect x="59" y="0" width="1.5" height="26" />
+                    <rect x="64" y="0" width="3" height="26" />
+                    <rect x="70" y="0" width="1" height="26" />
+                    <rect x="74" y="0" width="2" height="26" />
+                    <rect x="79" y="0" width="3.5" height="26" />
+                    <rect x="85" y="0" width="1.5" height="26" />
+                    <rect x="89" y="0" width="3" height="26" />
                   </svg>
                 </div>
               </div>
             </article>
 
-            <!-- BACK: Handwritten Holiday Wishes -->
+            <!-- BACK: Warm Vintage Christmas Postcard Wishes -->
             <article
               class="ticket-face ticket-face--back"
-              aria-label="Rewers z życzeniami"
+              aria-label="Rewers z życzeniami świątecznymi"
             >
               <div class="wishes-frame">
                 <div class="wishes-header">
+                  <img
+                    src="./assets/seal-sprig.webp"
+                    alt=""
+                    class="wishes-sprig"
+                    aria-hidden="true"
+                  />
                   <p class="wishes-kicker">✦ Kilka słów od serca ✦</p>
                   <h2
                     class="wishes-heading"

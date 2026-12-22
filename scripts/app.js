@@ -20,12 +20,13 @@ function hydrateContent(config) {
   setFieldText("postmark-location", config.postmarkLocation);
   setFieldText("seal-monogram", config.sealMonogram);
 
-  setFieldText("ticket-label", config.ticket.label);
-  setFieldText("ticket-artist", config.ticket.artist);
-  setFieldText("ticket-subtitle", config.ticket.tourSubtitle);
-  setFieldText("ticket-stamp", config.ticket.stampText);
+  setFieldText("ticket-festival", config.ticket.festivalName);
+  setFieldText("ticket-pass-type", config.ticket.passType);
+  setFieldText("ticket-headliner", config.ticket.headliner);
+  setFieldText("ticket-day-label", config.ticket.dayLabel);
+  setFieldText("ticket-badge", config.ticket.badgeText);
   setFieldText("ticket-date", config.ticket.date);
-  setFieldText("ticket-time", config.ticket.time);
+  setFieldText("ticket-time", config.ticket.gatesTime);
   setFieldText(
     "ticket-location",
     `${config.ticket.venue}, ${config.ticket.city}`
@@ -73,7 +74,7 @@ function init() {
     return;
   }
 
-  startSnowfall(snowCanvas);
+  const snow = startSnowfall(snowCanvas);
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const machine = createGiftMachine();
@@ -102,7 +103,7 @@ function init() {
       } else if (state === STATES.REVEALED) {
         liveRegion.textContent = flipped
           ? "Wyświetlono rewers biletu z życzeniami świątecznymi."
-          : `Odsłonięto bilet na koncert: ${config.ticket.artist}.`;
+          : `Odsłonięto bilet na ${config.ticket.festivalName}: ${config.ticket.headliner}.`;
       }
     }
   }
@@ -112,6 +113,12 @@ function init() {
 
   waxSeal.addEventListener("click", () => {
     if (!machine.openSeal()) return;
+
+    const sealRect = waxSeal.getBoundingClientRect();
+    snow.burst(
+      sealRect.left + sealRect.width / 2,
+      sealRect.top + sealRect.height / 2
+    );
 
     const delay = reducedMotion.matches ? 60 : FLAP_OPEN_MS;
     clearTimeout(openTimer);
@@ -163,7 +170,7 @@ function init() {
     }
   });
 
-  // Flip between front ticket & back wishes (guarded against vertical scroll drags)
+  // Flip between front ticket & back wishes (guarded against scroll drags)
   btnFlip.addEventListener("click", () => {
     machine.toggleFlip();
   });
@@ -187,7 +194,7 @@ function init() {
     }
   });
 
-  // Subtle specular paper sheen on touch/pointer move
+  // Subtle holographic/paper sheen on pointer move
   ticketCard.addEventListener(
     "pointermove",
     (event) => {

@@ -1,28 +1,34 @@
 :root {
-  /* Palette: Warm Vintage Paper + Noble Purple Accents */
-  --bg-table: #e9e0d2;
-  --bg-table-deep: #dcd0be;
-  --paper-light: #f7f1e5;
-  --paper-base: #f2eadb;
-  --paper-shade: #e7dcc8;
-  --paper-inner: #e2d5be;
+  /* Palette: Cozy Christmas Eve Backdrop + Vintage Cotton Paper + Plum & Gold */
+  --bg-eve-top: #15251f;
+  --bg-eve-mid: #1a1622;
+  --bg-eve-bottom: #0d1613;
+  --bg-notch-match: #14191e;
 
-  --plum-deep: #4c2144;
-  --plum-main: #5b2c52;
-  --plum-mid: #6e3a64;
-  --plum-soft: #7d5378;
-  --plum-tint: rgba(91, 44, 82, 0.09);
+  --paper-light: #f9f3e7;
+  --paper-base: #f2e8d7;
+  --paper-shade: #e6d9c3;
+  --paper-inner: #1d352a;
 
-  --brass: #b5935b;
-  --brass-soft: rgba(181, 147, 91, 0.45);
-  --spruce: #354b3e;
-  --spruce-dark: #25362c;
+  --plum-deep: #481d40;
+  --plum-main: #602d57;
+  --plum-mid: #783e6d;
+  --plum-soft: #96658f;
+  --plum-light: #d7b2d1;
 
-  --ink-primary: #2b2226;
-  --ink-secondary: #5c4f55;
-  --ink-muted: #7c6f74;
+  --gold-bright: #f2cf83;
+  --gold-main: #cda055;
+  --gold-soft: rgba(205, 160, 85, 0.48);
+
+  --ink-primary: #2a2025;
+  --ink-secondary: #5a4c53;
+  --ink-muted: #7b6d73;
+  --ink-on-dark: #f4ece0;
+  --ink-on-dark-muted: rgba(244, 236, 224, 0.72);
 
   /* Typography */
+  --font-display: "Syne", "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-festival: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-script: "Caveat", "Segoe Script", "Bradley Hand", cursive;
   --font-mono: "Courier Prime", "Courier New", monospace;
@@ -34,16 +40,12 @@
 
   /* Shadows */
   --shadow-envelope:
-    0 2px 6px rgba(43, 34, 38, 0.08),
-    0 14px 32px rgba(43, 34, 38, 0.14),
-    0 28px 54px rgba(43, 34, 38, 0.09);
+    0 6px 16px rgba(5, 8, 7, 0.36),
+    0 22px 46px rgba(5, 8, 7, 0.52),
+    0 0 42px rgba(242, 207, 131, 0.08);
   --shadow-ticket:
-    0 2px 6px rgba(43, 34, 38, 0.09),
-    0 18px 36px rgba(43, 34, 38, 0.16),
-    0 32px 60px rgba(43, 34, 38, 0.1);
-  --shadow-seal:
-    0 4px 10px rgba(43, 20, 38, 0.34),
-    0 1px 2px rgba(43, 20, 38, 0.25);
+    0 8px 20px rgba(5, 8, 7, 0.42),
+    0 26px 54px rgba(5, 8, 7, 0.56);
 
   /* iOS Safe Area Insets */
   --safe-top: env(safe-area-inset-top, 0px);

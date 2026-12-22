@@ -71,21 +71,25 @@ describe("createGiftMachine", () => {
 });
 
 describe("normalizeGiftConfig", () => {
-  it("fills safe defaults when config is empty or missing", () => {
+  it("fills safe defaults for Open'er 1-day ticket when config is missing", () => {
     const cfg = normalizeGiftConfig(undefined);
     assert.ok(cfg.envelopeNote.length > 0);
-    assert.ok(cfg.ticket.artist.length > 0);
+    assert.equal(cfg.ticket.festivalName, "OPEN'ER FESTIVAL");
+    assert.equal(cfg.ticket.passType, "1-DAY TICKET");
+    assert.ok(cfg.ticket.headliner.length > 0);
     assert.ok(cfg.wishes.paragraphs.length > 0);
   });
 
-  it("preserves provided fields and filters blank wish paragraphs", () => {
+  it("preserves provided Open'er fields and filters blank wish paragraphs", () => {
     const cfg = normalizeGiftConfig({
       recipientName: "Aniu",
       envelopeNote: "Dla Ani",
       ticket: {
-        artist: "Dawid Podsiadło",
-        tourSubtitle: "   ",
-        venue: "Ergo Arena",
+        festivalName: "OPEN'ER FESTIVAL",
+        passType: "1-DAY TICKET",
+        headliner: "Fred again..",
+        dayLabel: "   ",
+        venue: "Lotnisko Gdynia-Kosakowo",
       },
       wishes: {
         heading: "Wesołych!",
@@ -95,9 +99,9 @@ describe("normalizeGiftConfig", () => {
     });
 
     assert.equal(cfg.envelopeNote, "Dla Ani");
-    assert.equal(cfg.ticket.artist, "Dawid Podsiadło");
-    assert.equal(cfg.ticket.tourSubtitle, "");
-    assert.equal(cfg.ticket.venue, "Ergo Arena");
+    assert.equal(cfg.ticket.headliner, "Fred again..");
+    assert.equal(cfg.ticket.dayLabel, "");
+    assert.equal(cfg.ticket.venue, "Lotnisko Gdynia-Kosakowo");
     assert.deepEqual(cfg.wishes.paragraphs, [
       "Pierwszy akapit",
       "Drugi akapit",
@@ -106,7 +110,7 @@ describe("normalizeGiftConfig", () => {
 });
 
 describe("gift.config.js", () => {
-  it("defines a valid window.GIFT_CONFIG object", () => {
+  it("defines a valid window.GIFT_CONFIG object for Open'er", () => {
     const source = readFileSync(
       new URL("../gift.config.js", import.meta.url),
       "utf8"
@@ -117,7 +121,8 @@ describe("gift.config.js", () => {
     assert.ok(sandbox.window.GIFT_CONFIG);
     const cfg = normalizeGiftConfig(sandbox.window.GIFT_CONFIG);
     assert.ok(cfg.envelopeNote.length > 0);
-    assert.ok(cfg.ticket.artist.length > 0);
+    assert.match(cfg.ticket.festivalName, /OPEN'ER/i);
+    assert.ok(cfg.ticket.headliner.length > 0);
     assert.ok(cfg.ticket.date.length > 0);
     assert.ok(cfg.wishes.paragraphs.length >= 1);
   });

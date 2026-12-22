@@ -12,22 +12,23 @@ const DEFAULT_CONFIG = Object.freeze({
   postmarkLocation: "POCZTA ŚWIĄTECZNA",
   sealMonogram: "★",
   ticket: {
-    label: "BILET KONCERTOWY",
-    artist: "Artur Rojek",
-    tourSubtitle: "Trasa Zimowa • Koncert Specjalny",
-    date: "14.03.2027",
-    time: "20:00",
-    venue: "Stary Maneż",
-    city: "Gdańsk",
-    details: "2 BILETY • PŁYTA",
-    serial: "NO. 2412-2026-01",
-    stampText: "ŚWIĄTECZNY PREZENT",
+    festivalName: "OPEN'ER FESTIVAL",
+    passType: "1-DAY TICKET",
+    headliner: "Tame Impala",
+    dayLabel: "CZWARTEK • MAIN STAGE",
+    date: "01.07.2027",
+    gatesTime: "15:00",
+    venue: "Lotnisko Gdynia-Kosakowo",
+    city: "Gdynia",
+    details: "2 BILETY • WSTĘP CAŁODNIOWY",
+    serial: "OPNR-2027-0701-01",
+    badgeText: "GDYNIA 2027",
   },
   wishes: {
     heading: "Wesołych Świąt!",
     paragraphs: [
-      "Niech ten wieczór będzie tylko nasz — pełen dobrej muzyki, ciepła i zero pośpiechu.",
-      "Już nie mogę się doczekać, aż usłyszymy to razem na żywo.",
+      "W środku zimy przesyłam Ci kawałek najcieplejszego letniego wieczoru nad morzem.",
+      "Już nie mogę się doczekać tego dnia na Open'erze — pełnego muzyki i dobrej energii.",
     ],
     signature: "— Bartek",
   },
@@ -69,21 +70,31 @@ export function normalizeGiftConfig(raw) {
     ),
     sealMonogram: cleanText(src.sealMonogram, DEFAULT_CONFIG.sealMonogram),
     ticket: {
-      label: cleanText(srcTicket.label, DEFAULT_CONFIG.ticket.label),
-      artist: cleanText(srcTicket.artist, DEFAULT_CONFIG.ticket.artist),
-      tourSubtitle: cleanOptionalText(
-        srcTicket.tourSubtitle,
-        DEFAULT_CONFIG.ticket.tourSubtitle
+      festivalName: cleanText(
+        srcTicket.festivalName ?? srcTicket.label,
+        DEFAULT_CONFIG.ticket.festivalName
+      ),
+      passType: cleanText(srcTicket.passType, DEFAULT_CONFIG.ticket.passType),
+      headliner: cleanText(
+        srcTicket.headliner ?? srcTicket.artist,
+        DEFAULT_CONFIG.ticket.headliner
+      ),
+      dayLabel: cleanOptionalText(
+        srcTicket.dayLabel ?? srcTicket.tourSubtitle,
+        DEFAULT_CONFIG.ticket.dayLabel
       ),
       date: cleanText(srcTicket.date, DEFAULT_CONFIG.ticket.date),
-      time: cleanText(srcTicket.time, DEFAULT_CONFIG.ticket.time),
+      gatesTime: cleanText(
+        srcTicket.gatesTime ?? srcTicket.time,
+        DEFAULT_CONFIG.ticket.gatesTime
+      ),
       venue: cleanText(srcTicket.venue, DEFAULT_CONFIG.ticket.venue),
       city: cleanText(srcTicket.city, DEFAULT_CONFIG.ticket.city),
       details: cleanText(srcTicket.details, DEFAULT_CONFIG.ticket.details),
       serial: cleanText(srcTicket.serial, DEFAULT_CONFIG.ticket.serial),
-      stampText: cleanText(
-        srcTicket.stampText,
-        DEFAULT_CONFIG.ticket.stampText
+      badgeText: cleanText(
+        srcTicket.badgeText ?? srcTicket.stampText,
+        DEFAULT_CONFIG.ticket.badgeText
       ),
     },
     wishes: {
