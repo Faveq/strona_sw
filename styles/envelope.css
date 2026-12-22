@@ -1,0 +1,376 @@
+.envelope-wrapper {
+  position: relative;
+  width: min(88vw, 338px);
+  aspect-ratio: 1.42 / 1;
+  perspective: 1200px;
+  -webkit-perspective: 1200px;
+  transition:
+    transform 680ms var(--ease-paper),
+    opacity 540ms var(--ease-paper);
+}
+
+.stage[data-state="peek"] .envelope-wrapper {
+  transform: translateY(72px);
+}
+
+.stage[data-state="revealed"] .envelope-wrapper {
+  transform: translateY(155px) scale(0.92);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.envelope {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 5px;
+  box-shadow: var(--shadow-envelope);
+  background: var(--paper-inner);
+}
+
+/* Decorative vintage plum-pinstripe lining inside the envelope */
+.envelope-lining {
+  position: absolute;
+  inset: 0;
+  border-radius: 5px;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(91, 44, 82, 0.085) 0px,
+      rgba(91, 44, 82, 0.085) 2px,
+      transparent 2px,
+      transparent 10px
+    ),
+    linear-gradient(180deg, #dfd2bc 0%, #eadfcd 100%);
+  z-index: 1;
+}
+
+/* Subtle peeking ticket inside the envelope pocket */
+.envelope-peek-ticket {
+  position: absolute;
+  left: 50%;
+  bottom: 16%;
+  width: 82%;
+  height: 112%;
+  transform: translateX(-50%) translateY(34%) scale(0.92);
+  opacity: 0;
+  z-index: 2;
+  border: 0;
+  padding: 16px 16px 14px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #faf5eb 0%, var(--paper-light) 100%);
+  box-shadow:
+    0 6px 20px rgba(43, 34, 38, 0.16),
+    inset 0 0 0 1px rgba(181, 147, 91, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  cursor: pointer;
+  touch-action: none;
+  pointer-events: none;
+  transition:
+    transform 660ms var(--ease-paper),
+    opacity 420ms var(--ease-paper);
+}
+
+.envelope-peek-ticket::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(91, 44, 82, 0.22);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.peek-label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--plum-soft);
+}
+
+.peek-artist {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--ink-primary);
+  text-align: center;
+}
+
+.peek-pill {
+  margin-top: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px dashed rgba(91, 44, 82, 0.45);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--plum-main);
+}
+
+.stage[data-state="peek"] .envelope-peek-ticket {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(calc(-44% + var(--drag-y, 0px))) scale(1);
+}
+
+.envelope-peek-ticket.is-dragging {
+  transition: none;
+}
+
+/* Front folded paper pocket covering lower half of the peeking ticket */
+.envelope-pocket {
+  position: absolute;
+  inset: 0;
+  border-radius: 5px;
+  overflow: hidden;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.envelope-pocket::before,
+.envelope-pocket::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.envelope-pocket::before {
+  background: linear-gradient(148deg, var(--paper-base) 0%, var(--paper-shade) 100%);
+  clip-path: polygon(0 0, 52% 52%, 0 100%);
+}
+
+.envelope-pocket::after {
+  background: linear-gradient(212deg, var(--paper-light) 0%, var(--paper-shade) 100%);
+  clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+}
+
+.envelope-bottom-fold {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--paper-light) 0%, var(--paper-base) 70%, #e9decb 100%);
+  clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+  filter: drop-shadow(0 -2px 5px rgba(43, 34, 38, 0.08));
+}
+
+/* Handwritten address & vintage postage details on pocket */
+.envelope-details {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.envelope-recipient {
+  position: absolute;
+  left: 50%;
+  bottom: 13%;
+  transform: translateX(-50%) rotate(-1.4deg);
+  margin: 0;
+  font-family: var(--font-script);
+  font-size: clamp(1.45rem, 6vw, 1.8rem);
+  font-weight: 600;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  max-width: 82%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.envelope-stamp {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 48px;
+  height: 58px;
+  background: #faf6ee;
+  padding: 4px;
+  box-shadow: 0 1px 3px rgba(43, 34, 38, 0.15);
+  border: 1px dashed rgba(91, 44, 82, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 280ms var(--ease-paper);
+}
+
+.envelope-postmark {
+  position: absolute;
+  top: 14px;
+  right: 46px;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(125, 83, 120, 0.52);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transform: rotate(-14deg);
+  color: rgba(91, 44, 82, 0.62);
+  font-family: var(--font-mono);
+  line-height: 1.15;
+  padding: 6px;
+  transition: opacity 280ms var(--ease-paper);
+}
+
+.envelope-postmark::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  border: 1px dashed rgba(125, 83, 120, 0.42);
+}
+
+.postmark-location {
+  font-size: 0.4rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.postmark-date {
+  margin-top: 2px;
+  font-size: 0.48rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.stage[data-state="opening"] .envelope-stamp,
+.stage[data-state="opening"] .envelope-postmark,
+.stage[data-state="peek"] .envelope-stamp,
+.stage[data-state="peek"] .envelope-postmark {
+  opacity: 0.18;
+}
+
+/* Top triangular flap with WebKit-safe 3D rotation */
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 58%;
+  z-index: 5;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition: transform 740ms var(--ease-flap);
+  pointer-events: none;
+}
+
+.envelope-flap-front,
+.envelope-flap-back {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.envelope-flap-front {
+  background: linear-gradient(180deg, #faf4e8 0%, var(--paper-base) 82%, #e4d7c1 100%);
+  filter: drop-shadow(0 4px 6px rgba(43, 34, 38, 0.11));
+  transform: translateZ(1px);
+}
+
+.envelope-flap-back {
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(91, 44, 82, 0.09) 0px,
+      rgba(91, 44, 82, 0.09) 2px,
+      transparent 2px,
+      transparent 10px
+    ),
+    linear-gradient(180deg, #e7dac4 0%, #ded0b8 100%);
+  transform: rotateX(180deg) translateZ(1px);
+}
+
+.stage[data-state="opening"] .envelope-flap,
+.stage[data-state="peek"] .envelope-flap,
+.stage[data-state="revealed"] .envelope-flap {
+  transform: rotateX(176deg);
+}
+
+/* Drop flap behind peeking ticket once opened */
+.stage[data-state="peek"] .envelope-flap,
+.stage[data-state="revealed"] .envelope-flap {
+  z-index: 1;
+}
+
+/* Tactile plum wax seal button */
+.wax-seal {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  width: 68px;
+  height: 68px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition:
+    transform 420ms var(--ease-paper),
+    opacity 360ms var(--ease-paper);
+}
+
+.wax-seal:active {
+  transform: translate(-50%, -50%) scale(0.94);
+}
+
+.wax-seal:focus-visible,
+.envelope-peek-ticket:focus-visible {
+  outline: 2px solid var(--plum-main);
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+
+.envelope-peek-ticket:focus-visible {
+  border-radius: 6px;
+}
+
+.wax-seal-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 5px 9px rgba(45, 19, 39, 0.32));
+  animation: sealBreathe 3.8s ease-in-out infinite;
+}
+
+.wax-seal-monogram {
+  position: absolute;
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  color: rgba(247, 237, 226, 0.92);
+  text-shadow:
+    0 1px 1px rgba(34, 11, 29, 0.6),
+    0 -1px 0 rgba(255, 240, 245, 0.25);
+  pointer-events: none;
+}
+
+@keyframes sealBreathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.035);
+  }
+}
+
+.stage[data-state="opening"] .wax-seal,
+.stage[data-state="peek"] .wax-seal,
+.stage[data-state="revealed"] .wax-seal {
+  transform: translate(-50%, -78%) scale(0.84) rotate(12deg);
+  opacity: 0;
+  pointer-events: none;
+}
