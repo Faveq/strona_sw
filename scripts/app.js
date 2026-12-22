@@ -112,7 +112,6 @@ function init() {
 
   waxSeal.addEventListener("click", () => {
     if (!machine.openSeal()) return;
-    if (navigator.vibrate) navigator.vibrate(15);
 
     const delay = reducedMotion.matches ? 60 : FLAP_OPEN_MS;
     clearTimeout(openTimer);

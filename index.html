@@ -9,6 +9,11 @@
     <meta name="theme-color" content="#E9E0D2" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%235B2C52'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23F7F1E5' stroke-opacity='0.35' stroke-width='2'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-size='26' fill='%23F7F1E5'%3E%E2%98%85%3C/text%3E%3C/svg%3E"
+    />
     <title>Świąteczna niespodzianka</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -30,78 +35,81 @@
     <!-- Vintage botanical spruce sprigs (top-left and mirrored bottom-right) -->
     <svg
       class="corner-botanical corner-botanical--top-left"
-      viewBox="0 0 220 180"
+      viewBox="0 0 240 200"
       fill="none"
       aria-hidden="true"
     >
+      <!-- Main woody stems -->
       <path
-        d="M8 12 C56 38, 108 66, 178 92"
-        stroke="#25362C"
-        stroke-width="3"
+        d="M-4 6 C46 32, 102 58, 182 88"
+        stroke="#27392E"
+        stroke-width="2.6"
         stroke-linecap="round"
       />
       <path
-        d="M20 8 C48 56, 70 96, 98 148"
-        stroke="#25362C"
-        stroke-width="2.4"
+        d="M14 -4 C40 46, 62 92, 92 152"
+        stroke="#27392E"
+        stroke-width="2.2"
         stroke-linecap="round"
       />
-      <g stroke="#354B3E" stroke-width="2.2" stroke-linecap="round">
-        <path
-          d="M36 26 L56 10 M52 35 L76 18 M70 46 L96 27 M90 56 L116 38 M112 66 L138 50 M134 76 L158 62 M154 84 L176 74"
-        />
-        <path
-          d="M40 30 L28 54 M58 40 L48 64 M78 51 L68 74 M98 61 L88 84 M120 71 L110 92 M142 80 L132 100"
-        />
-        <path
-          d="M34 32 L14 44 M46 54 L22 66 M58 76 L34 90 M70 98 L48 112 M82 118 L62 134"
-        />
-        <path
-          d="M42 46 L68 42 M54 68 L80 64 M66 90 L94 88 M78 112 L106 112"
-        />
+      <!-- Soft organic spruce needles (back layer) -->
+      <g stroke="#2B4034" stroke-width="1.6" stroke-linecap="round" opacity="0.85">
+        <path d="M22 20 Q44 6 62 2 M40 29 Q64 14 84 8 M58 38 Q84 22 106 16 M78 47 Q104 32 128 26 M98 56 Q124 41 148 36 M118 65 Q144 51 168 48 M140 73 Q162 62 184 60" />
+        <path d="M26 24 Q14 48 8 66 M44 33 Q32 58 26 76 M64 42 Q52 68 46 86 M84 51 Q72 76 68 94 M104 60 Q94 84 90 100 M126 68 Q116 90 114 106 M148 76 Q140 96 138 110" />
+        <path d="M24 22 Q6 36 -4 48 M36 44 Q16 58 4 72 M48 66 Q28 82 14 96 M60 88 Q40 104 28 118 M72 110 Q54 126 42 138" />
+        <path d="M30 34 Q54 28 74 28 M42 56 Q68 50 88 52 M54 78 Q80 74 100 76 M66 100 Q92 98 110 102 M78 122 Q100 122 116 126" />
       </g>
-      <circle cx="88" cy="48" r="5" fill="#5B2C52" />
-      <circle cx="96" cy="57" r="4.2" fill="#7D5378" />
-      <circle cx="81" cy="58" r="3.8" fill="#4C2144" />
-      <circle cx="56" cy="84" r="4.5" fill="#5B2C52" />
-      <circle cx="64" cy="92" r="3.6" fill="#7D5378" />
+      <!-- Highlight needles (front layer) -->
+      <g stroke="#446050" stroke-width="1.35" stroke-linecap="round" opacity="0.9">
+        <path d="M31 24 Q50 14 68 11 M49 33 Q70 22 92 18 M68 42 Q90 31 114 27 M88 51 Q110 40 134 36 M110 60 Q132 50 154 47 M132 69 Q152 60 174 58" />
+        <path d="M35 28 Q26 48 22 64 M54 37 Q44 58 40 74 M74 46 Q65 66 60 82 M94 55 Q86 74 82 88 M116 64 Q108 82 106 94" />
+        <path d="M30 32 Q16 44 8 56 M42 54 Q26 68 18 80 M54 76 Q38 90 30 102 M66 98 Q52 112 44 124" />
+        <path d="M36 44 Q58 40 76 42 M48 66 Q70 62 88 66 M60 88 Q82 86 98 90" />
+      </g>
+      <!-- Plum winter berries with subtle specular dots -->
+      <circle cx="84" cy="46" r="4.8" fill="#5B2C52" />
+      <circle cx="82.5" cy="44.5" r="1.2" fill="#E8D2E2" opacity="0.65" />
+      <circle cx="93" cy="54" r="4" fill="#7D5378" />
+      <circle cx="91.8" cy="52.8" r="1" fill="#F2E4EE" opacity="0.6" />
+      <circle cx="77" cy="56" r="3.6" fill="#4C2144" />
+      <circle cx="52" cy="82" r="4.2" fill="#5B2C52" />
+      <circle cx="50.8" cy="80.6" r="1.1" fill="#E8D2E2" opacity="0.6" />
+      <circle cx="60" cy="90" r="3.4" fill="#7D5378" />
     </svg>
 
     <svg
       class="corner-botanical corner-botanical--bottom-right"
-      viewBox="0 0 220 180"
+      viewBox="0 0 240 200"
       fill="none"
       aria-hidden="true"
     >
       <path
-        d="M8 12 C56 38, 108 66, 178 92"
-        stroke="#25362C"
-        stroke-width="3"
+        d="M-4 6 C46 32, 102 58, 182 88"
+        stroke="#27392E"
+        stroke-width="2.6"
         stroke-linecap="round"
       />
       <path
-        d="M20 8 C48 56, 70 96, 98 148"
-        stroke="#25362C"
-        stroke-width="2.4"
+        d="M14 -4 C40 46, 62 92, 92 152"
+        stroke="#27392E"
+        stroke-width="2.2"
         stroke-linecap="round"
       />
-      <g stroke="#354B3E" stroke-width="2.2" stroke-linecap="round">
-        <path
-          d="M36 26 L56 10 M52 35 L76 18 M70 46 L96 27 M90 56 L116 38 M112 66 L138 50 M134 76 L158 62 M154 84 L176 74"
-        />
-        <path
-          d="M40 30 L28 54 M58 40 L48 64 M78 51 L68 74 M98 61 L88 84 M120 71 L110 92 M142 80 L132 100"
-        />
-        <path
-          d="M34 32 L14 44 M46 54 L22 66 M58 76 L34 90 M70 98 L48 112 M82 118 L62 134"
-        />
-        <path
-          d="M42 46 L68 42 M54 68 L80 64 M66 90 L94 88 M78 112 L106 112"
-        />
+      <g stroke="#2B4034" stroke-width="1.6" stroke-linecap="round" opacity="0.85">
+        <path d="M22 20 Q44 6 62 2 M40 29 Q64 14 84 8 M58 38 Q84 22 106 16 M78 47 Q104 32 128 26 M98 56 Q124 41 148 36 M118 65 Q144 51 168 48 M140 73 Q162 62 184 60" />
+        <path d="M26 24 Q14 48 8 66 M44 33 Q32 58 26 76 M64 42 Q52 68 46 86 M84 51 Q72 76 68 94 M104 60 Q94 84 90 100 M126 68 Q116 90 114 106" />
+        <path d="M24 22 Q6 36 -4 48 M36 44 Q16 58 4 72 M48 66 Q28 82 14 96 M60 88 Q40 104 28 118" />
+        <path d="M30 34 Q54 28 74 28 M42 56 Q68 50 88 52 M54 78 Q80 74 100 76" />
       </g>
-      <circle cx="88" cy="48" r="5" fill="#5B2C52" />
-      <circle cx="96" cy="57" r="4.2" fill="#7D5378" />
-      <circle cx="81" cy="58" r="3.8" fill="#4C2144" />
+      <g stroke="#446050" stroke-width="1.35" stroke-linecap="round" opacity="0.9">
+        <path d="M31 24 Q50 14 68 11 M49 33 Q70 22 92 18 M68 42 Q90 31 114 27 M88 51 Q110 40 134 36 M110 60 Q132 50 154 47" />
+        <path d="M35 28 Q26 48 22 64 M54 37 Q44 58 40 74 M74 46 Q65 66 60 82 M94 55 Q86 74 82 88" />
+        <path d="M30 32 Q16 44 8 56 M42 54 Q26 68 18 80 M54 76 Q38 90 30 102" />
+      </g>
+      <circle cx="84" cy="46" r="4.8" fill="#5B2C52" />
+      <circle cx="82.5" cy="44.5" r="1.2" fill="#E8D2E2" opacity="0.65" />
+      <circle cx="93" cy="54" r="4" fill="#7D5378" />
+      <circle cx="77" cy="56" r="3.6" fill="#4C2144" />
     </svg>
 
     <main class="stage" id="stage" data-state="sealed">
@@ -132,6 +140,15 @@
             </div>
 
             <div class="envelope-details" aria-hidden="true">
+              <p class="envelope-recipient" data-field="envelope-note"></p>
+            </div>
+
+            <div class="envelope-flap" aria-hidden="true">
+              <div class="envelope-flap-front"></div>
+              <div class="envelope-flap-back"></div>
+            </div>
+
+            <div class="envelope-postage" aria-hidden="true">
               <div class="envelope-stamp">
                 <svg viewBox="0 0 36 44" width="34" height="42" fill="none">
                   <rect
@@ -169,13 +186,6 @@
                 ></span>
                 <span class="postmark-date" data-field="postmark-date"></span>
               </div>
-
-              <p class="envelope-recipient" data-field="envelope-note"></p>
-            </div>
-
-            <div class="envelope-flap" aria-hidden="true">
-              <div class="envelope-flap-front"></div>
-              <div class="envelope-flap-back"></div>
             </div>
 
             <button
