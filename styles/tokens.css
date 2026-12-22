@@ -1,0 +1,53 @@
+:root {
+  /* Palette: Warm Vintage Paper + Noble Purple Accents */
+  --bg-table: #e9e0d2;
+  --bg-table-deep: #dcd0be;
+  --paper-light: #f7f1e5;
+  --paper-base: #f2eadb;
+  --paper-shade: #e7dcc8;
+  --paper-inner: #e2d5be;
+
+  --plum-deep: #4c2144;
+  --plum-main: #5b2c52;
+  --plum-mid: #6e3a64;
+  --plum-soft: #7d5378;
+  --plum-tint: rgba(91, 44, 82, 0.09);
+
+  --brass: #b5935b;
+  --brass-soft: rgba(181, 147, 91, 0.45);
+  --spruce: #354b3e;
+  --spruce-dark: #25362c;
+
+  --ink-primary: #2b2226;
+  --ink-secondary: #5c4f55;
+  --ink-muted: #7c6f74;
+
+  /* Typography */
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-script: "Caveat", "Segoe Script", "Bradley Hand", cursive;
+  --font-mono: "Courier Prime", "Courier New", monospace;
+
+  /* Motion */
+  --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-flap: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-flip: cubic-bezier(0.25, 0.85, 0.3, 1);
+
+  /* Shadows */
+  --shadow-envelope:
+    0 2px 6px rgba(43, 34, 38, 0.08),
+    0 14px 32px rgba(43, 34, 38, 0.14),
+    0 28px 54px rgba(43, 34, 38, 0.09);
+  --shadow-ticket:
+    0 2px 6px rgba(43, 34, 38, 0.09),
+    0 18px 36px rgba(43, 34, 38, 0.16),
+    0 32px 60px rgba(43, 34, 38, 0.1);
+  --shadow-seal:
+    0 4px 10px rgba(43, 20, 38, 0.34),
+    0 1px 2px rgba(43, 20, 38, 0.25);
+
+  /* iOS Safe Area Insets */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
