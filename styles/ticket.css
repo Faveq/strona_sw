@@ -8,10 +8,10 @@
   -webkit-perspective: 1500px;
   pointer-events: none;
   opacity: 0;
-  transform: translateY(42px) scale(0.92);
+  transform: translateY(34px) scale(0.93);
   transition:
-    opacity 520ms var(--ease-paper),
-    transform 660ms var(--ease-paper);
+    opacity 460ms var(--ease-paper) 90ms,
+    transform 660ms cubic-bezier(0.22, 1.05, 0.36, 1) 60ms;
 }
 
 .stage[data-state="revealed"] .ticket-stage {
@@ -168,14 +168,20 @@
 .slim-ticket--1 {
   top: 0;
   z-index: 6;
+  transform: rotate(0deg);
+  transition: transform 620ms var(--ease-paper) 120ms;
+}
+
+.stage[data-state="revealed"] .slim-ticket--1 {
   transform: rotate(-1.4deg);
 }
 
-/* Ticket #2 stacked directly UNDER Ticket #1, fanned out slightly below so both are unmistakable */
+/* Ticket #2 starts tucked directly behind Ticket #1, then smoothly fans out on reveal (pure GPU transform)! */
 .slim-ticket--2 {
-  top: 74px;
+  top: 0;
   z-index: 4;
-  transform: rotate(3.4deg) translateX(4px);
+  transform: translate3d(0, 10px, 0) rotate(-0.8deg);
+  transition: transform 680ms cubic-bezier(0.22, 1.08, 0.36, 1) 180ms;
   background:
     radial-gradient(
       circle at var(--sheen-x, 30%) var(--sheen-y, 70%),
@@ -196,6 +202,10 @@
       #e0476c 88%,
       #f69a52 100%
     );
+}
+
+.stage[data-state="revealed"] .slim-ticket--2 {
+  transform: translate3d(4px, 74px, 0) rotate(3.4deg);
 }
 
 .slim-ticket-art {

@@ -1,7 +1,7 @@
 import { STATES, createGiftMachine, normalizeGiftConfig } from "./state.js";
 import { startSnowfall } from "./snow.js";
 
-const FLAP_OPEN_MS = 700;
+const FLAP_OPEN_MS = 960;
 const SWIPE_THRESHOLD_PX = 40;
 const TAP_SLOP_PX = 10;
 

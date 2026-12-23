@@ -5,18 +5,21 @@
   perspective: 1200px;
   -webkit-perspective: 1200px;
   transition:
-    transform 680ms var(--ease-paper),
+    transform 720ms var(--ease-paper),
     opacity 540ms var(--ease-paper);
 }
 
 .stage[data-state="peek"] .envelope-wrapper {
-  transform: translateY(72px);
+  transform: translateY(76px);
 }
 
 .stage[data-state="revealed"] .envelope-wrapper {
-  transform: translateY(155px) scale(0.92);
+  transform: translateY(195px) scale(0.91);
   opacity: 0;
   pointer-events: none;
+  transition:
+    transform 600ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 440ms ease-out;
 }
 
 .envelope {
@@ -26,6 +29,26 @@
   border-radius: 5px;
   box-shadow: var(--shadow-envelope);
   background: var(--paper-lining);
+}
+
+/* Subtle tactile anticipation dip when breaking the wax seal */
+.stage[data-state="opening"] .envelope {
+  animation: envelopeAnticipate 540ms var(--ease-paper) 1 both;
+}
+
+@keyframes envelopeAnticipate {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  24% {
+    transform: translateY(3px) scale(0.988);
+  }
+  60% {
+    transform: translateY(-1px) scale(1.003);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
 }
 
 /* Deep Christmas pine-green + gold stars lining inside the envelope */
@@ -41,19 +64,55 @@
   z-index: 1;
 }
 
+/* Dynamic inner shadow sweeping away as the 3D flap lifts open */
+.envelope-inner-shadow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 14, 10, 0.56) 0%,
+    rgba(6, 14, 10, 0.22) 48%,
+    rgba(6, 14, 10, 0) 78%
+  );
+  opacity: 0.9;
+  transform: translateY(0);
+  transition:
+    opacity 680ms var(--ease-paper) 260ms,
+    transform 680ms var(--ease-paper) 260ms;
+}
+
+.stage[data-state="opening"] .envelope-inner-shadow,
+.stage[data-state="peek"] .envelope-inner-shadow,
+.stage[data-state="revealed"] .envelope-inner-shadow {
+  opacity: 0;
+  transform: translateY(-34%);
+}
+
 /* =========================================================
-   PEEK STATE: Slim horizontal Open'er ticket + clipped wishes card
-   rising neatly out of the opened envelope (no giant square!)
+   SLIT-MASKED POCKET SLOT:
+   Tickets sit physically inside the pocket (hidden by .envelope-pocket)
+   and smoothly glide UP out of the real paper slit — zero artificial fade-in!
    ========================================================= */
+.envelope-slot-mask {
+  position: absolute;
+  left: -14px;
+  right: -14px;
+  top: -195px;
+  bottom: 0;
+  overflow: hidden;
+  z-index: 2;
+  pointer-events: none;
+}
+
 .envelope-peek-ticket {
   position: absolute;
   left: 50%;
-  top: 6px;
-  width: 89%;
+  bottom: 14px;
+  width: calc(89% - 24px);
   height: 138px;
-  transform: translateX(-50%) translateY(34%) scale(0.94);
-  opacity: 0;
-  z-index: 2;
+  transform: translateX(-50%) translateY(118px) scale(0.94);
+  opacity: 1;
+  visibility: hidden;
   border: 0;
   padding: 0;
   background: transparent;
@@ -61,14 +120,29 @@
   touch-action: none;
   pointer-events: none;
   transition:
-    transform 640ms var(--ease-paper),
-    opacity 380ms var(--ease-paper);
+    transform 760ms cubic-bezier(0.22, 1.07, 0.36, 1),
+    opacity 280ms ease-out;
+}
+
+.stage[data-state="opening"] .envelope-peek-ticket {
+  visibility: visible;
 }
 
 .stage[data-state="peek"] .envelope-peek-ticket {
-  opacity: 1;
+  visibility: visible;
   pointer-events: auto;
-  transform: translateX(-50%) translateY(calc(-62% + var(--drag-y, 0px))) scale(1);
+  transform: translateX(-50%) translateY(calc(-158px + var(--drag-y, 0px))) scale(1);
+}
+
+/* Smooth upward pull-out into the revealed state */
+.stage[data-state="revealed"] .envelope-peek-ticket {
+  visibility: visible;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(-230px) scale(1.03);
+  opacity: 0;
+  transition:
+    transform 360ms cubic-bezier(0.32, 0, 0.2, 1),
+    opacity 240ms ease-out 80ms;
 }
 
 .envelope-peek-ticket.is-dragging {
@@ -86,10 +160,15 @@
   background: linear-gradient(180deg, #fdfaf2 0%, #f3ead9 100%);
   border: 1px solid rgba(97, 44, 88, 0.25);
   box-shadow: 0 4px 12px rgba(32, 20, 14, 0.22);
+  transform: rotate(0deg);
+  transition: transform 620ms var(--ease-paper) 180ms;
+}
+
+.stage[data-state="peek"] .peek-wishes-edge {
   transform: rotate(-2deg);
 }
 
-/* Subtle second ticket layer peeking directly under the first ticket */
+/* Second ticket subtly fans out as the bundle emerges into the air */
 .peek-second-ticket {
   position: absolute;
   inset: 0;
@@ -99,7 +178,12 @@
   box-shadow:
     0 6px 14px rgba(24, 14, 18, 0.24),
     inset 0 0 0 1px rgba(255, 255, 255, 0.22);
-  transform: translate(3px, 8px) rotate(2.6deg);
+  transform: translate(0, 0) rotate(0deg);
+  transition: transform 620ms var(--ease-paper) 220ms;
+}
+
+.stage[data-state="peek"] .peek-second-ticket {
+  transform: translate(3px, 8px) rotate(2.7deg);
 }
 
 /* Real golden metallic paperclip holding the stacked tickets & wishes card */
@@ -152,9 +236,9 @@
 
 .peek-artist {
   font-family: var(--font-display);
-  font-size: 1.32rem;
+  font-size: 1.24rem;
   font-weight: 800;
-  line-height: 1.02;
+  line-height: 1.04;
   color: #ffffff;
   text-shadow: 0 2px 8px rgba(10, 10, 32, 0.35);
 }
@@ -179,10 +263,21 @@
 
 .peek-pull-arrow {
   font-family: var(--font-mono);
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   font-weight: 700;
   color: #ffe29e;
   line-height: 1;
+  animation: gentleArrowBob 1.9s ease-in-out infinite;
+}
+
+@keyframes gentleArrowBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
 }
 
 .peek-pull-text {
@@ -195,7 +290,7 @@
   text-align: center;
 }
 
-/* Front folded cotton-paper pocket (cleanly aligned center folds — zero jagged notch) */
+/* Front folded cotton-paper pocket */
 .envelope-pocket {
   position: absolute;
   inset: 0;
@@ -255,7 +350,8 @@
 }
 
 /* =========================================================
-   FIXED 3D FLAP: wide hinge stays glued at y=0, tip swings UP!
+   STAGGERED 3D FLAP: waits 240ms for seal crack & ribbon part,
+   then hinges cleanly upward along top edge!
    ========================================================= */
 .envelope-flap {
   position: absolute;
@@ -267,7 +363,7 @@
   transform-origin: top center;
   transform-style: preserve-3d;
   -webkit-transform-style: preserve-3d;
-  transition: transform 720ms var(--ease-flap);
+  transition: transform 740ms cubic-bezier(0.34, 0.06, 0.16, 1) 240ms;
   pointer-events: none;
 }
 
@@ -286,7 +382,6 @@
   transform: translateZ(1px);
 }
 
-/* Mirrored vertically so rotateX(180deg) aligns wide base to top hinge & tip UP when opened */
 .envelope-flap-back {
   clip-path: polygon(0 100%, 100% 100%, 50% 0);
   background-color: #1c3a2b;
@@ -308,7 +403,14 @@
   z-index: 1;
 }
 
-/* Plum satin ribbon crossing neatly behind the wax seal */
+/* Reset without delay when re-packing */
+.stage[data-state="sealed"] .envelope-flap {
+  transition: transform 480ms var(--ease-paper) 0ms;
+}
+
+/* =========================================================
+   TWO-PART PLUM SATIN RIBBON: glides apart left & right on open
+   ========================================================= */
 .envelope-ribbon {
   position: absolute;
   inset: 0;
@@ -316,17 +418,14 @@
   pointer-events: none;
   border-radius: 5px;
   overflow: hidden;
-  transition: opacity 320ms var(--ease-paper), transform 400ms var(--ease-paper);
 }
 
-.envelope-ribbon::before {
-  content: "";
+.ribbon-half {
   position: absolute;
-  left: 0;
-  right: 0;
   top: 55%;
+  width: 50.6%;
   height: 11px;
-  transform: translateY(-50%);
+  transform: translateY(-50%) translateX(0);
   background: linear-gradient(
     180deg,
     #461c3f 0%,
@@ -335,25 +434,47 @@
     #3d1736 100%
   );
   box-shadow:
-    0 2px 5px rgba(32, 12, 28, 0.25),
+    0 2px 5px rgba(32, 12, 28, 0.24),
     inset 0 1px 0 rgba(242, 207, 131, 0.42),
     inset 0 -1px 0 rgba(242, 207, 131, 0.26);
+  transition:
+    transform 460ms cubic-bezier(0.32, 0.08, 0.2, 1) 70ms,
+    opacity 320ms ease-out 160ms;
 }
 
-.stage[data-state="opening"] .envelope-ribbon,
-.stage[data-state="peek"] .envelope-ribbon,
-.stage[data-state="revealed"] .envelope-ribbon {
+.ribbon-half--left {
+  left: 0;
+}
+
+.ribbon-half--right {
+  right: 0;
+}
+
+.stage[data-state="opening"] .ribbon-half--left,
+.stage[data-state="peek"] .ribbon-half--left,
+.stage[data-state="revealed"] .ribbon-half--left {
+  transform: translateY(-50%) translateX(-108%);
   opacity: 0;
-  transform: scaleX(1.06);
 }
 
-/* Vintage Christmas stamp + tilted purple postmark */
+.stage[data-state="opening"] .ribbon-half--right,
+.stage[data-state="peek"] .ribbon-half--right,
+.stage[data-state="revealed"] .ribbon-half--right {
+  transform: translateY(-50%) translateX(108%);
+  opacity: 0;
+}
+
+.stage[data-state="sealed"] .ribbon-half {
+  transition: transform 360ms var(--ease-paper) 0ms, opacity 300ms ease 0ms;
+}
+
+/* Vintage Christmas stamp + tilted purple postmark (fades smoothly as flap begins lifting) */
 .envelope-postage {
   position: absolute;
   inset: 0;
   z-index: 6;
   pointer-events: none;
-  transition: opacity 220ms var(--ease-paper);
+  transition: opacity 220ms ease-out 240ms;
 }
 
 .envelope-stamp {
@@ -426,6 +547,10 @@
   opacity: 0;
 }
 
+.stage[data-state="sealed"] .envelope-postage {
+  transition: opacity 320ms ease 120ms;
+}
+
 /* Real photographic pine sprig tucked behind the wax seal */
 .envelope-seal-sprig {
   position: absolute;
@@ -439,24 +564,30 @@
   transform: translate(-10%, -74%) rotate(28deg);
   filter: drop-shadow(0 3px 5px rgba(34, 24, 20, 0.28));
   transition:
-    transform 420ms var(--ease-paper),
-    opacity 320ms var(--ease-paper);
+    transform 460ms var(--ease-paper) 80ms,
+    opacity 320ms ease-out 130ms;
 }
 
 .stage[data-state="opening"] .envelope-seal-sprig,
 .stage[data-state="peek"] .envelope-seal-sprig,
 .stage[data-state="revealed"] .envelope-seal-sprig {
-  transform: translate(16%, -96%) rotate(40deg) scale(0.84);
+  transform: translate(32%, -106%) rotate(52deg) scale(0.84);
   opacity: 0;
 }
 
-/* Tactile plum wax seal button */
+.stage[data-state="sealed"] .envelope-seal-sprig {
+  transition: transform 340ms var(--ease-paper) 0ms, opacity 280ms ease 0ms;
+}
+
+/* =========================================================
+   TWO-HALF CRACKING PLUM WAX SEAL
+   ========================================================= */
 .wax-seal {
   position: absolute;
   left: 50%;
   top: 55%;
-  width: 66px;
-  height: 66px;
+  width: 68px;
+  height: 68px;
   margin: 0;
   padding: 0;
   border: 0;
@@ -466,13 +597,12 @@
   cursor: pointer;
   display: grid;
   place-items: center;
-  transition:
-    transform 420ms var(--ease-paper),
-    opacity 360ms var(--ease-paper);
+  filter: drop-shadow(0 5px 9px rgba(42, 16, 36, 0.38));
+  transition: transform 140ms var(--ease-paper);
 }
 
 .wax-seal:active {
-  transform: translate(-50%, -50%) scale(0.93);
+  transform: translate(-50%, -50%) scale(0.92);
 }
 
 .wax-seal:focus-visible,
@@ -486,10 +616,28 @@
   border-radius: 10px;
 }
 
+.wax-half {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition:
+    transform 480ms cubic-bezier(0.22, 0.9, 0.3, 1) 45ms,
+    opacity 320ms ease-out 170ms;
+}
+
+/* Interlocking jagged fracture halves with 0.5% overlap so closed seal is 100% seamless */
+.wax-half--left {
+  clip-path: polygon(0 0, 48.6% 0, 53.6% 26%, 46.6% 46%, 55.6% 66%, 48.6% 100%, 0 100%);
+}
+
+.wax-half--right {
+  clip-path: polygon(48% 0, 100% 0, 100% 100%, 48% 100%, 55% 66%, 46% 46%, 53% 26%);
+}
+
 .wax-seal-svg {
   width: 100%;
   height: 100%;
-  filter: drop-shadow(0 5px 9px rgba(42, 16, 36, 0.38));
   animation: sealBreathe 3.8s ease-in-out infinite;
 }
 
@@ -504,20 +652,66 @@
   pointer-events: none;
 }
 
+.wax-crack-glint {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 0 5px rgba(247, 223, 164, 0.9));
+}
+
 @keyframes sealBreathe {
   0%,
   100% {
     transform: scale(1);
   }
   50% {
-    transform: scale(1.04);
+    transform: scale(1.035);
   }
 }
 
+@keyframes crackFlash {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  28% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+
+/* On open: gold crack flash + two jagged halves split apart and fall gently away */
 .stage[data-state="opening"] .wax-seal,
 .stage[data-state="peek"] .wax-seal,
 .stage[data-state="revealed"] .wax-seal {
-  transform: translate(-50%, -82%) scale(0.82) rotate(14deg);
-  opacity: 0;
   pointer-events: none;
+}
+
+.stage[data-state="opening"] .wax-crack-glint {
+  animation: crackFlash 280ms ease-out 1 both;
+}
+
+.stage[data-state="opening"] .wax-half--left,
+.stage[data-state="peek"] .wax-half--left,
+.stage[data-state="revealed"] .wax-half--left {
+  transform: translate3d(-24px, -16px, 0) rotate(-28deg) scale(0.84);
+  opacity: 0;
+}
+
+.stage[data-state="opening"] .wax-half--right,
+.stage[data-state="peek"] .wax-half--right,
+.stage[data-state="revealed"] .wax-half--right {
+  transform: translate3d(26px, -10px, 0) rotate(30deg) scale(0.84);
+  opacity: 0;
+}
+
+.stage[data-state="sealed"] .wax-half {
+  transition: transform 320ms var(--ease-paper) 0ms, opacity 280ms ease 0ms;
 }

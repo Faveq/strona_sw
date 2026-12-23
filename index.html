@@ -126,41 +126,48 @@
         <!-- Vintage cotton envelope (sealed -> opening -> peek) -->
         <div class="envelope-wrapper" id="envelope-wrapper">
           <div class="envelope">
-            <div class="envelope-lining" aria-hidden="true"></div>
+            <div class="envelope-lining" aria-hidden="true">
+              <div class="envelope-inner-shadow"></div>
+            </div>
 
-            <!-- Compact slim horizontal Open'er ticket + paperclipped wishes card peeking out -->
-            <button
-              type="button"
-              class="envelope-peek-ticket"
-              id="peek-ticket"
-              aria-label="Wyciągnij dwa bilety na Open'er Festival i kartkę z życzeniami"
-            >
-              <span class="peek-wishes-edge" aria-hidden="true"></span>
-              <span class="peek-second-ticket" aria-hidden="true"></span>
-              <img
-                src="./assets/photo-paperclip.webp"
-                alt=""
-                class="peek-paperclip"
-                aria-hidden="true"
-              />
-              <span class="peek-slim-ticket">
-                <span class="peek-slim-main">
-                  <span
-                    class="peek-festival"
-                    data-field="ticket-festival"
-                  ></span>
-                  <span
-                    class="peek-artist"
-                    data-field="ticket-headliner"
-                  ></span>
-                  <span class="peek-meta" data-field="ticket-peek-meta"></span>
+            <!-- Slit-masked slot so tickets physically glide UP out of the pocket (no fade-in from nowhere) -->
+            <div class="envelope-slot-mask">
+              <button
+                type="button"
+                class="envelope-peek-ticket"
+                id="peek-ticket"
+                aria-label="Wyciągnij dwa bilety na Open'er Festival i kartkę z życzeniami"
+              >
+                <span class="peek-wishes-edge" aria-hidden="true"></span>
+                <span class="peek-second-ticket" aria-hidden="true"></span>
+                <img
+                  src="./assets/photo-paperclip.webp"
+                  alt=""
+                  class="peek-paperclip"
+                  aria-hidden="true"
+                />
+                <span class="peek-slim-ticket">
+                  <span class="peek-slim-main">
+                    <span
+                      class="peek-festival"
+                      data-field="ticket-festival"
+                    ></span>
+                    <span
+                      class="peek-artist"
+                      data-field="ticket-headliner"
+                    ></span>
+                    <span
+                      class="peek-meta"
+                      data-field="ticket-peek-meta"
+                    ></span>
+                  </span>
+                  <span class="peek-slim-stub">
+                    <span class="peek-pull-arrow" aria-hidden="true">↑</span>
+                    <span class="peek-pull-text">Wyciągnij</span>
+                  </span>
                 </span>
-                <span class="peek-slim-stub">
-                  <span class="peek-pull-arrow" aria-hidden="true">↑</span>
-                  <span class="peek-pull-text">Wyciągnij</span>
-                </span>
-              </span>
-            </button>
+              </button>
+            </div>
 
             <div class="envelope-pocket" aria-hidden="true">
               <div class="envelope-bottom-fold"></div>
@@ -175,7 +182,11 @@
               <div class="envelope-flap-back"></div>
             </div>
 
-            <div class="envelope-ribbon" aria-hidden="true"></div>
+            <!-- Two seamless ribbon halves that physically glide apart left & right on open -->
+            <div class="envelope-ribbon" aria-hidden="true">
+              <span class="ribbon-half ribbon-half--left"></span>
+              <span class="ribbon-half ribbon-half--right"></span>
+            </div>
 
             <div class="envelope-postage" aria-hidden="true">
               <div class="envelope-stamp">
@@ -208,43 +219,94 @@
               id="wax-seal"
               aria-label="Przełam pieczęć lakową, aby otworzyć kopertę"
             >
+              <!-- Two interlocking jagged wax halves that physically crack apart on tap -->
+              <span class="wax-half wax-half--left" aria-hidden="true">
+                <svg class="wax-seal-svg" viewBox="0 0 100 100">
+                  <defs>
+                    <radialGradient id="waxGradL" cx="35%" cy="30%" r="70%">
+                      <stop offset="0%" stop-color="#8F4980" />
+                      <stop offset="52%" stop-color="#612C58" />
+                      <stop offset="100%" stop-color="#3C1635" />
+                    </radialGradient>
+                  </defs>
+                  <path
+                    d="M50 4 C64 3, 79 9, 88 21 C96 32, 97 49, 93 63 C89 77, 77 90, 62 94 C47 98, 29 94, 17 83 C7 72, 4 55, 7 39 C10 23, 21 10, 36 6 C41 4.5, 45 4, 50 4 Z"
+                    fill="url(#waxGradL)"
+                  />
+                  <circle
+                    cx="50"
+                    cy="50"
+                    r="33"
+                    fill="none"
+                    stroke="rgba(242, 207, 131, 0.36)"
+                    stroke-width="2"
+                  />
+                  <circle
+                    cx="50"
+                    cy="50"
+                    r="29"
+                    fill="none"
+                    stroke="rgba(35, 10, 29, 0.38)"
+                    stroke-width="1.5"
+                  />
+                </svg>
+                <span
+                  class="wax-seal-monogram"
+                  data-field="seal-monogram"
+                ></span>
+              </span>
+
+              <span class="wax-half wax-half--right" aria-hidden="true">
+                <svg class="wax-seal-svg" viewBox="0 0 100 100">
+                  <defs>
+                    <radialGradient id="waxGradR" cx="35%" cy="30%" r="70%">
+                      <stop offset="0%" stop-color="#8F4980" />
+                      <stop offset="52%" stop-color="#612C58" />
+                      <stop offset="100%" stop-color="#3C1635" />
+                    </radialGradient>
+                  </defs>
+                  <path
+                    d="M50 4 C64 3, 79 9, 88 21 C96 32, 97 49, 93 63 C89 77, 77 90, 62 94 C47 98, 29 94, 17 83 C7 72, 4 55, 7 39 C10 23, 21 10, 36 6 C41 4.5, 45 4, 50 4 Z"
+                    fill="url(#waxGradR)"
+                  />
+                  <circle
+                    cx="50"
+                    cy="50"
+                    r="33"
+                    fill="none"
+                    stroke="rgba(242, 207, 131, 0.36)"
+                    stroke-width="2"
+                  />
+                  <circle
+                    cx="50"
+                    cy="50"
+                    r="29"
+                    fill="none"
+                    stroke="rgba(35, 10, 29, 0.38)"
+                    stroke-width="1.5"
+                  />
+                </svg>
+                <span
+                  class="wax-seal-monogram"
+                  data-field="seal-monogram"
+                ></span>
+              </span>
+
+              <!-- Brief warm gold fracture glint along the crack line -->
               <svg
-                class="wax-seal-svg"
+                class="wax-crack-glint"
                 viewBox="0 0 100 100"
+                fill="none"
                 aria-hidden="true"
               >
-                <defs>
-                  <radialGradient id="waxGrad" cx="35%" cy="30%" r="70%">
-                    <stop offset="0%" stop-color="#8F4980" />
-                    <stop offset="52%" stop-color="#612C58" />
-                    <stop offset="100%" stop-color="#3C1635" />
-                  </radialGradient>
-                </defs>
                 <path
-                  d="M50 4 C64 3, 79 9, 88 21 C96 32, 97 49, 93 63 C89 77, 77 90, 62 94 C47 98, 29 94, 17 83 C7 72, 4 55, 7 39 C10 23, 21 10, 36 6 C41 4.5, 45 4, 50 4 Z"
-                  fill="url(#waxGrad)"
-                />
-                <circle
-                  cx="50"
-                  cy="50"
-                  r="33"
-                  fill="none"
-                  stroke="rgba(242, 207, 131, 0.36)"
-                  stroke-width="2"
-                />
-                <circle
-                  cx="50"
-                  cy="50"
-                  r="29"
-                  fill="none"
-                  stroke="rgba(35, 10, 29, 0.38)"
-                  stroke-width="1.5"
+                  d="M48 6 L53 26 L46 46 L55 66 L48 94"
+                  stroke="#F7DFA4"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
                 />
               </svg>
-              <span
-                class="wax-seal-monogram"
-                data-field="seal-monogram"
-              ></span>
             </button>
           </div>
         </div>
