@@ -58,52 +58,54 @@
 }
 
 /* =========================================================
-   FRONT OF BUNDLE: Wishes card tucked behind + paperclip + 2 slim tickets
+   FRONT OF BUNDLE: Single physical pile held by ONE paperclip:
+   Bottom = Wishes card | Middle = Ticket #2 | Top = Ticket #1
    ========================================================= */
 .clipped-wishes-backing {
   position: absolute;
-  top: 24px;
-  bottom: 14px;
+  top: 26px;
+  bottom: 24px;
   left: 16px;
   right: 16px;
   border-radius: 10px;
   background: linear-gradient(175deg, #fdfaf2 0%, var(--paper-light) 55%, var(--paper-base) 100%);
-  border: 1px solid rgba(97, 44, 88, 0.24);
+  border: 1px solid rgba(97, 44, 88, 0.26);
   box-shadow: var(--shadow-card);
-  transform: rotate(-1.8deg);
+  transform: rotate(-2deg);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 9px 16px;
+  padding: 12px 16px;
 }
 
 .backing-peek-top {
   font-family: var(--font-script);
-  font-size: 1.05rem;
-  font-weight: 600;
+  font-size: 1.15rem;
+  font-weight: 700;
   color: var(--plum-main);
-  opacity: 0.85;
+  opacity: 0.9;
 }
 
 .backing-peek-bottom {
   align-self: flex-end;
   font-family: var(--font-mono);
-  font-size: 0.52rem;
+  font-size: 0.54rem;
+  font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--ink-muted);
+  color: var(--plum-soft);
 }
 
-/* Real photographic golden metallic paperclip visibly gripping card + top ticket */
+/* ONE golden metallic paperclip visibly gripping wishes card + top ticket together */
 .bundle-paperclip {
   position: absolute;
-  top: 14px;
-  right: 36px;
-  width: 31px;
+  top: 16px;
+  right: 34px;
+  width: 34px;
   height: auto;
   z-index: 10;
   transform: rotate(6deg);
-  filter: drop-shadow(0 4px 6px rgba(34, 22, 12, 0.34));
+  filter: drop-shadow(0 5px 7px rgba(34, 22, 12, 0.36));
   pointer-events: none;
   user-select: none;
 }
@@ -111,29 +113,30 @@
 .bundle-paperclip--back {
   right: auto;
   left: 34px;
-  top: -12px;
+  top: -10px;
   transform: scaleX(-1) rotate(7deg);
 }
 
+/* Overlapping physical stack: Ticket #1 gripped directly by paperclip, Ticket #2 tucked right underneath */
 .tickets-stack {
-  position: relative;
+  position: absolute;
+  top: 66px;
+  left: 0;
+  right: 0;
   z-index: 4;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding-top: 26px;
+  height: 244px;
 }
 
 /* Sleek, slim, elongated horizontal Open'er 1-Day Ticket */
 .slim-ticket {
-  position: relative;
-  width: 100%;
-  height: 152px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 154px;
   border-radius: 11px;
   overflow: hidden;
   display: grid;
-  grid-template-columns: 1fr 86px;
+  grid-template-columns: 1fr 88px;
   color: #ffffff;
   background:
     radial-gradient(
@@ -161,16 +164,22 @@
     inset 0 0 0 1px rgba(255, 255, 255, 0.24);
 }
 
+/* Ticket #1 on top of the stack (gripped by the golden paperclip!) */
 .slim-ticket--1 {
-  transform: rotate(-1.1deg);
+  top: 0;
+  z-index: 6;
+  transform: rotate(-1.4deg);
 }
 
+/* Ticket #2 stacked directly UNDER Ticket #1, fanned out slightly below so both are unmistakable */
 .slim-ticket--2 {
-  transform: rotate(1.1deg);
+  top: 74px;
+  z-index: 4;
+  transform: rotate(3.4deg) translateX(4px);
   background:
     radial-gradient(
       circle at var(--sheen-x, 30%) var(--sheen-y, 70%),
-      rgba(255, 226, 154, 0.3) 0%,
+      rgba(255, 226, 154, 0.28) 0%,
       rgba(130, 200, 255, 0.12) 34%,
       transparent 64%
     ),
@@ -181,11 +190,11 @@
     ),
     linear-gradient(
       135deg,
-      #141c56 0%,
-      #342270 30%,
-      #732987 60%,
-      #dd456a 88%,
-      #f4964f 100%
+      #161f5e 0%,
+      #362476 30%,
+      #772b8d 60%,
+      #e0476c 88%,
+      #f69a52 100%
     );
 }
 
@@ -244,9 +253,9 @@
 .slim-headliner {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.38rem, 6vw, 1.66rem);
+  font-size: clamp(1.22rem, 5.4vw, 1.52rem);
   font-weight: 800;
-  line-height: 1.02;
+  line-height: 1.04;
   letter-spacing: -0.02em;
   color: #ffffff;
   text-shadow: 0 2px 10px rgba(14, 12, 42, 0.35);
@@ -345,13 +354,13 @@
 }
 
 /* =========================================================
-   BACK OF BUNDLE: Full Christmas Wishes Card + peeking ticket edges
+   BACK OF BUNDLE: Full Christmas Wishes Card + stacked ticket edges peeking behind
    ========================================================= */
 .back-ticket-peek {
   position: absolute;
   left: 2px;
   right: 2px;
-  height: 136px;
+  height: 146px;
   border-radius: 10px;
   background: linear-gradient(128deg, #1b205e 0%, #6a2782 58%, #df4568 100%);
   box-shadow: var(--shadow-ticket);
@@ -359,13 +368,13 @@
 }
 
 .back-ticket-peek--1 {
-  top: 52px;
+  top: 96px;
   transform: rotate(2.4deg);
 }
 
 .back-ticket-peek--2 {
-  bottom: 44px;
-  transform: rotate(-2.2deg);
+  top: 158px;
+  transform: rotate(-3.2deg);
 }
 
 .wishes-card {

@@ -75,21 +75,34 @@
   transition: none;
 }
 
-/* Cream Christmas wishes card edge peeking just behind the slim ticket */
+/* Cream Christmas wishes card edge peeking just behind the stacked tickets */
 .peek-wishes-edge {
   position: absolute;
   left: 6%;
   right: 6%;
-  top: -12px;
-  height: 78px;
+  top: -14px;
+  height: 82px;
   border-radius: 7px;
   background: linear-gradient(180deg, #fdfaf2 0%, #f3ead9 100%);
   border: 1px solid rgba(97, 44, 88, 0.25);
   box-shadow: 0 4px 12px rgba(32, 20, 14, 0.22);
-  transform: rotate(-1.8deg);
+  transform: rotate(-2deg);
 }
 
-/* Real golden metallic paperclip holding the slim ticket & wishes card */
+/* Subtle second ticket layer peeking directly under the first ticket */
+.peek-second-ticket {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #1b2262 0%, #6d2a87 58%, #e2496d 92%, #f4954c 100%);
+  box-shadow:
+    0 6px 14px rgba(24, 14, 18, 0.24),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+  transform: translate(3px, 8px) rotate(2.6deg);
+}
+
+/* Real golden metallic paperclip holding the stacked tickets & wishes card */
 .peek-paperclip {
   position: absolute;
   top: -24px;
@@ -97,7 +110,7 @@
   width: 24px;
   height: auto;
   z-index: 5;
-  transform: rotate(8deg);
+  transform: rotate(7deg);
   filter: drop-shadow(0 3px 4px rgba(30, 18, 10, 0.35));
   pointer-events: none;
 }

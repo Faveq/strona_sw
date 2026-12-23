@@ -25,7 +25,7 @@ body {
   background-color: var(--table-fallback);
   background-image:
     radial-gradient(
-      circle at 42% 32%,
+      circle at 46% 36%,
       rgba(255, 251, 244, 0.42) 0%,
       rgba(244, 232, 215, 0.12) 56%,
       rgba(138, 106, 78, 0.22) 100%
@@ -45,7 +45,7 @@ body {
 }
 
 /* =========================================================
-   Real Photographic Flat-Lay Christmas Table Decorations
+   Real Photographic Flat-Lay Gift-Wrapping Christmas Table
    ========================================================= */
 .flatlay-decor {
   position: fixed;
@@ -63,47 +63,84 @@ body {
   filter: drop-shadow(0 8px 14px rgba(54, 34, 18, 0.28));
 }
 
-/* Top-left real spruce bough + real pinecones + plum glass bauble */
+/* TOP-LEFT: Spruce bough tucked tightly into the corner + pinecones + plum bauble */
 .decor-spruce-tl {
-  top: calc(-32px + var(--safe-top) * 0.2);
-  left: -34px;
-  width: clamp(195px, 52vw, 260px);
+  top: calc(-48px + var(--safe-top) * 0.2);
+  left: -52px;
+  width: clamp(164px, 43vw, 216px);
   transform: scaleX(-1) rotate(-14deg);
 }
 
 .decor-pinecones-tl {
-  top: calc(-6px + var(--safe-top) * 0.2);
-  left: -10px;
-  width: clamp(92px, 24vw, 124px);
-  transform: rotate(12deg);
+  top: calc(-18px + var(--safe-top) * 0.2);
+  left: -20px;
+  width: clamp(82px, 21vw, 108px);
+  transform: rotate(10deg);
 }
 
 .decor-bauble-tl {
-  top: calc(44px + var(--safe-top) * 0.2);
-  left: 64px;
-  width: clamp(54px, 14vw, 72px);
+  top: calc(24px + var(--safe-top) * 0.2);
+  left: 34px;
+  width: clamp(46px, 12vw, 60px);
   transform: rotate(-16deg);
 }
 
-/* Bottom-right real spruce bough + red snowflake bauble + plum bauble */
+/* TOP-RIGHT: Small wrapped Christmas gift box + tucked pine sprig */
+.decor-sprig-tr {
+  top: calc(4px + var(--safe-top) * 0.2);
+  right: 26px;
+  width: clamp(58px, 15vw, 76px);
+  transform: rotate(-132deg);
+}
+
+.decor-gift-tr {
+  top: calc(24px + var(--safe-top) * 0.2);
+  right: -34px;
+  width: clamp(114px, 30vw, 146px);
+  transform: rotate(-18deg);
+}
+
+/* BOTTOM-LEFT: Rustic jute twine spool + plum satin ribbon bow + small sprig */
+.decor-sprig-bl {
+  bottom: calc(114px + var(--safe-bottom) * 0.2);
+  left: -24px;
+  width: clamp(56px, 14vw, 72px);
+  transform: rotate(62deg);
+}
+
+.decor-twine-bl {
+  bottom: calc(56px + var(--safe-bottom) * 0.2);
+  left: -34px;
+  width: clamp(104px, 27vw, 134px);
+  transform: rotate(-16deg);
+}
+
+.decor-bow-bl {
+  bottom: calc(-12px + var(--safe-bottom) * 0.2);
+  left: 16px;
+  width: clamp(114px, 30vw, 146px);
+  transform: rotate(15deg);
+}
+
+/* BOTTOM-RIGHT: Spruce bough tucked tightly into the corner + red & plum baubles */
 .decor-spruce-br {
-  bottom: calc(-38px + var(--safe-bottom) * 0.2);
-  right: -36px;
-  width: clamp(185px, 48vw, 245px);
+  bottom: calc(-56px + var(--safe-bottom) * 0.2);
+  right: -52px;
+  width: clamp(156px, 41vw, 204px);
   transform: rotate(168deg);
 }
 
 .decor-bauble-red-br {
-  bottom: calc(14px + var(--safe-bottom) * 0.2);
-  right: 8px;
-  width: clamp(64px, 16vw, 82px);
+  bottom: calc(2px + var(--safe-bottom) * 0.2);
+  right: -12px;
+  width: clamp(58px, 15vw, 74px);
   transform: rotate(14deg);
 }
 
 .decor-bauble-plum-br {
-  bottom: calc(-8px + var(--safe-bottom) * 0.2);
-  right: 68px;
-  width: clamp(48px, 12.5vw, 64px);
+  bottom: calc(-18px + var(--safe-bottom) * 0.2);
+  right: 44px;
+  width: clamp(44px, 11.5vw, 56px);
   transform: rotate(-22deg);
 }
 
@@ -128,22 +165,21 @@ body {
 
 .stage-header {
   width: 100%;
-  text-align: right;
-  padding-top: 10px;
-  padding-right: 4px;
-  min-height: 30px;
+  text-align: center;
+  padding-top: 8px;
+  min-height: 28px;
   transition: opacity 420ms var(--ease-paper), transform 420ms var(--ease-paper);
 }
 
 .stage-eyebrow {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--plum-main);
-  text-shadow: 0 1px 0 rgba(255, 250, 242, 0.75);
+  text-shadow: 0 1px 0 rgba(255, 250, 242, 0.8);
 }
 
 .stage[data-state="revealed"] .stage-header {
@@ -174,14 +210,14 @@ body {
 
 .stage-hint {
   margin: 0;
-  max-width: 74%;
+  max-width: 72%;
   padding: 7px 16px;
   border-radius: 999px;
-  background: rgba(252, 248, 239, 0.84);
+  background: rgba(252, 248, 239, 0.88);
   border: 1px solid rgba(97, 44, 88, 0.22);
-  box-shadow: 0 4px 12px rgba(58, 38, 22, 0.12);
+  box-shadow: 0 4px 12px rgba(58, 38, 22, 0.14);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 700;
   line-height: 1.4;
   letter-spacing: 0.13em;
