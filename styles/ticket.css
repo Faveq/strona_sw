@@ -96,25 +96,29 @@
   color: var(--plum-soft);
 }
 
-/* ONE golden metallic paperclip visibly gripping wishes card + top ticket together */
+/* ONE golden metallic paperclip gripping the card + tickets */
 .bundle-paperclip {
   position: absolute;
-  top: 16px;
-  right: 34px;
   width: 34px;
   height: auto;
   z-index: 10;
-  transform: rotate(6deg);
   filter: drop-shadow(0 5px 7px rgba(34, 22, 12, 0.36));
   pointer-events: none;
   user-select: none;
 }
 
-.bundle-paperclip--back {
-  right: auto;
+/* On Side 1 (Christmas Wishes card) */
+.bundle-paperclip--wishes {
   left: 34px;
   top: -10px;
   transform: scaleX(-1) rotate(7deg);
+}
+
+/* On Side 2 (Open'er tickets reveal) */
+.bundle-paperclip--tickets {
+  top: 16px;
+  right: 34px;
+  transform: rotate(6deg);
 }
 
 /* Overlapping physical stack: Ticket #1 gripped directly by paperclip, Ticket #2 tucked right underneath */
@@ -164,24 +168,24 @@
     inset 0 0 0 1px rgba(255, 255, 255, 0.24);
 }
 
-/* Ticket #1 on top of the stack (gripped by the golden paperclip!) */
+/* Ticket #1 on top of the revealed ticket stack */
 .slim-ticket--1 {
   top: 0;
   z-index: 6;
   transform: rotate(0deg);
-  transition: transform 620ms var(--ease-paper) 120ms;
+  transition: transform 620ms var(--ease-paper) 280ms;
 }
 
-.stage[data-state="revealed"] .slim-ticket--1 {
+.ticket-card.is-flipped .slim-ticket--1 {
   transform: rotate(-1.4deg);
 }
 
-/* Ticket #2 starts tucked directly behind Ticket #1, then smoothly fans out on reveal (pure GPU transform)! */
+/* Ticket #2 fans smoothly out from underneath Ticket #1 RIGHT when the recipient flips to the gift! */
 .slim-ticket--2 {
   top: 0;
   z-index: 4;
   transform: translate3d(0, 10px, 0) rotate(-0.8deg);
-  transition: transform 680ms cubic-bezier(0.22, 1.08, 0.36, 1) 180ms;
+  transition: transform 700ms cubic-bezier(0.22, 1.08, 0.36, 1) 340ms;
   background:
     radial-gradient(
       circle at var(--sheen-x, 30%) var(--sheen-y, 70%),
@@ -204,7 +208,7 @@
     );
 }
 
-.stage[data-state="revealed"] .slim-ticket--2 {
+.ticket-card.is-flipped .slim-ticket--2 {
   transform: translate3d(4px, 74px, 0) rotate(3.4deg);
 }
 

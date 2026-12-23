@@ -81,12 +81,16 @@ function init() {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const machine = createGiftMachine();
   let openTimer = null;
+  let revealBurstTimer = null;
+  let hasCelebratedTickets = false;
 
   function render({ state, flipped }) {
     stage.dataset.state = state;
     ticketCard.classList.toggle("is-flipped", flipped);
     btnFlip.setAttribute("aria-pressed", String(flipped));
-    btnFlip.textContent = flipped ? "Wróć do biletów" : "Odwróć — życzenia";
+    btnFlip.textContent = flipped
+      ? "Wróć do życzeń"
+      : "Odwróć — zobacz prezent";
 
     if (hint) {
       if (state === STATES.SEALED) {
@@ -94,19 +98,29 @@ function init() {
       } else if (state === STATES.OPENING) {
         hint.textContent = "Otwieranie koperty...";
       } else if (state === STATES.PEEK) {
-        hint.textContent = "Przesuń w górę lub dotknij biletów";
+        hint.textContent = "Przesuń w górę lub dotknij kartki";
       }
     }
 
     if (liveRegion) {
       if (state === STATES.PEEK) {
         liveRegion.textContent =
-          "Koperta otwarta. Dotknij biletów lub przesuń je w górę, aby je wyjąć.";
+          "Koperta otwarta. Wyciągnij kartkę świąteczną, przesuwając ją w górę lub dotykając.";
       } else if (state === STATES.REVEALED) {
         liveRegion.textContent = flipped
-          ? "Wyświetlono kartkę z życzeniami świątecznymi przypiętą z tyłu."
-          : `Odsłonięto dwa bilety na ${config.ticket.festivalName}: ${config.ticket.headliner}.`;
+          ? `Niespodzianka! Dwa bilety na ${config.ticket.festivalName}: ${config.ticket.headliner}.`
+          : "Otwarto kartkę z życzeniami świątecznymi. Odwróć ją, aby zobaczyć prezent przypięty z tyłu.";
       }
+    }
+
+    // Celebratory golden sparkle burst on the very first flip revealing the Open'er tickets!
+    if (state === STATES.REVEALED && flipped && !hasCelebratedTickets) {
+      hasCelebratedTickets = true;
+      clearTimeout(revealBurstTimer);
+      revealBurstTimer = window.setTimeout(() => {
+        const rect = ticketCard.getBoundingClientRect();
+        snow.burst(rect.left + rect.width * 0.5, rect.top + rect.height * 0.42);
+      }, 280);
     }
   }
 
@@ -211,6 +225,8 @@ function init() {
 
   btnReplay.addEventListener("click", () => {
     clearTimeout(openTimer);
+    clearTimeout(revealBurstTimer);
+    hasCelebratedTickets = false;
     machine.reset();
   });
 }

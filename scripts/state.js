@@ -28,7 +28,7 @@ const DEFAULT_CONFIG = Object.freeze({
     heading: "Wesołych Świąt!",
     paragraphs: [
       "W środku zimy przesyłam Ci kawałek najcieplejszego letniego wieczoru nad morzem.",
-      "Już nie mogę się doczekać tego dnia na Open'erze — pełnego muzyki, słońca i dobrej energii.",
+      "Nie mogę się doczekać wspólnej muzyki i dobrej energii — odwróć kartkę i zobacz, co przypiąłem z tyłu!",
     ],
     signature: "— Bartek",
   },

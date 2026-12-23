@@ -130,40 +130,33 @@
               <div class="envelope-inner-shadow"></div>
             </div>
 
-            <!-- Slit-masked slot so tickets physically glide UP out of the pocket (no fade-in from nowhere) -->
+            <!-- Slit-masked slot: spoiler-free Christmas card peeking out with mysterious colorful ticket edges behind -->
             <div class="envelope-slot-mask">
               <button
                 type="button"
                 class="envelope-peek-ticket"
                 id="peek-ticket"
-                aria-label="Wyciągnij dwa bilety na Open'er Festival i kartkę z życzeniami"
+                aria-label="Wyciągnij kartkę świąteczną i niespodziankę z koperty"
               >
-                <span class="peek-wishes-edge" aria-hidden="true"></span>
-                <span class="peek-second-ticket" aria-hidden="true"></span>
+                <span class="peek-mystery-edge peek-mystery-edge--1" aria-hidden="true"></span>
+                <span class="peek-mystery-edge peek-mystery-edge--2" aria-hidden="true"></span>
                 <img
                   src="./assets/photo-paperclip.webp"
                   alt=""
                   class="peek-paperclip"
                   aria-hidden="true"
                 />
-                <span class="peek-slim-ticket">
-                  <span class="peek-slim-main">
+                <span class="peek-wishes-card">
+                  <span class="peek-wishes-inner">
+                    <span class="peek-wishes-kicker">✦ Kartka świąteczna ✦</span>
                     <span
-                      class="peek-festival"
-                      data-field="ticket-festival"
+                      class="peek-wishes-heading"
+                      data-field="wishes-heading"
                     ></span>
-                    <span
-                      class="peek-artist"
-                      data-field="ticket-headliner"
-                    ></span>
-                    <span
-                      class="peek-meta"
-                      data-field="ticket-peek-meta"
-                    ></span>
-                  </span>
-                  <span class="peek-slim-stub">
-                    <span class="peek-pull-arrow" aria-hidden="true">↑</span>
-                    <span class="peek-pull-text">Wyciągnij</span>
+                    <span class="peek-pull-chip">
+                      <span class="peek-pull-arrow" aria-hidden="true">↑</span>
+                      <span>Wyciągnij</span>
+                    </span>
                   </span>
                 </span>
               </button>
@@ -312,18 +305,71 @@
         </div>
 
         <!-- Revealed Clipped Bundle:
-             Front = 2 slim horizontal Open'er tickets stacked + wishes card clipped behind
-             Back  = Full warm Christmas wishes card held by paperclip -->
+             Side 1 (FRONT) = Warm Christmas Wishes Card first (with mysterious ticket edges behind)
+             Side 2 (BACK)  = THE BIG REVEAL: 2 slim horizontal Open'er tickets stacked + paperclip -->
         <div class="ticket-stage" id="ticket-stage">
           <div
             class="ticket-card"
             id="ticket-card"
             role="region"
-            aria-label="Dwa bilety na Open'er Festival i spięta spinaczem kartka z życzeniami"
+            aria-label="Kartka świąteczna z przypiętą z tyłu niespodzianką"
           >
-            <!-- FRONT: Two slim horizontal Open'er tickets + clipped wishes backing -->
+            <!-- FRONT (shown FIRST): Clipped Christmas Wishes Postcard + mysterious ticket edges behind -->
             <div
               class="bundle-face bundle-face--front"
+              aria-label="Kartka z życzeniami świątecznymi"
+            >
+              <div
+                class="back-ticket-peek back-ticket-peek--1"
+                aria-hidden="true"
+              ></div>
+              <div
+                class="back-ticket-peek back-ticket-peek--2"
+                aria-hidden="true"
+              ></div>
+
+              <img
+                src="./assets/photo-paperclip.webp"
+                alt=""
+                class="bundle-paperclip bundle-paperclip--wishes"
+                aria-hidden="true"
+              />
+
+              <article class="wishes-card">
+                <div class="wishes-frame">
+                  <div class="wishes-header">
+                    <img
+                      src="./assets/photo-sprig.webp"
+                      alt=""
+                      class="wishes-sprig"
+                      aria-hidden="true"
+                    />
+                    <p class="wishes-kicker">✦ Kilka słów od serca ✦</p>
+                    <h1
+                      class="wishes-heading"
+                      data-field="wishes-heading"
+                    ></h1>
+                  </div>
+
+                  <div class="wishes-body" id="wishes-body"></div>
+
+                  <div class="wishes-footer">
+                    <span
+                      class="wishes-date-note"
+                      data-field="postmark-date"
+                    ></span>
+                    <p
+                      class="wishes-signature"
+                      data-field="wishes-signature"
+                    ></p>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- BACK (THE BIG REVEAL on flip): Two slim horizontal Open'er tickets + clipped wishes backing -->
+            <div
+              class="bundle-face bundle-face--back"
               aria-label="Dwa bilety Open'er Festival"
             >
               <div class="clipped-wishes-backing" aria-hidden="true">
@@ -337,7 +383,7 @@
               <img
                 src="./assets/photo-paperclip.webp"
                 alt=""
-                class="bundle-paperclip"
+                class="bundle-paperclip bundle-paperclip--tickets"
                 aria-hidden="true"
               />
 
@@ -378,10 +424,10 @@
                     </div>
 
                     <div class="slim-hero">
-                      <h1
+                      <h2
                         class="slim-headliner"
                         data-field="ticket-headliner"
-                      ></h1>
+                      ></h2>
                       <p class="slim-day" data-field="ticket-day-label"></p>
                     </div>
 
@@ -515,59 +561,6 @@
                 </article>
               </div>
             </div>
-
-            <!-- BACK: Clipped Christmas Wishes Postcard (with Open'er ticket edges peeking behind) -->
-            <div
-              class="bundle-face bundle-face--back"
-              aria-label="Kartka z życzeniami świątecznymi"
-            >
-              <div
-                class="back-ticket-peek back-ticket-peek--1"
-                aria-hidden="true"
-              ></div>
-              <div
-                class="back-ticket-peek back-ticket-peek--2"
-                aria-hidden="true"
-              ></div>
-
-              <img
-                src="./assets/photo-paperclip.webp"
-                alt=""
-                class="bundle-paperclip bundle-paperclip--back"
-                aria-hidden="true"
-              />
-
-              <article class="wishes-card">
-                <div class="wishes-frame">
-                  <div class="wishes-header">
-                    <img
-                      src="./assets/photo-sprig.webp"
-                      alt=""
-                      class="wishes-sprig"
-                      aria-hidden="true"
-                    />
-                    <p class="wishes-kicker">✦ Kilka słów od serca ✦</p>
-                    <h2
-                      class="wishes-heading"
-                      data-field="wishes-heading"
-                    ></h2>
-                  </div>
-
-                  <div class="wishes-body" id="wishes-body"></div>
-
-                  <div class="wishes-footer">
-                    <span
-                      class="wishes-date-note"
-                      data-field="postmark-date"
-                    ></span>
-                    <p
-                      class="wishes-signature"
-                      data-field="wishes-signature"
-                    ></p>
-                  </div>
-                </div>
-              </article>
-            </div>
           </div>
         </div>
       </section>
@@ -582,7 +575,7 @@
             id="btn-flip"
             aria-pressed="false"
           >
-            Odwróć — życzenia
+            Odwróć — zobacz prezent
           </button>
           <button type="button" class="btn-replay" id="btn-replay">
             Zapakuj ponownie
