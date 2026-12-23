@@ -21,13 +21,13 @@
 }
 
 /* 3D Flippable Clipped Bundle:
-   Front = 2 slim horizontal Open'er tickets stacked + clipped wishes card peeking behind
-   Back  = Full warm Christmas wishes card held by paperclip + ticket edges peeking behind */
+   Side 1 (Front) = Wishes card on top + exact 1:1 mirrored ticket backs behind
+   Side 2 (Back)  = 2 slim horizontal Open'er tickets on top + exact 1:1 wishes card behind */
 .ticket-card {
   position: relative;
   width: min(92vw, 372px);
-  height: min(64dvh, 456px);
-  min-height: 392px;
+  height: min(68dvh, 476px);
+  min-height: 416px;
   transform-style: preserve-3d;
   -webkit-transform-style: preserve-3d;
   transition: transform 780ms var(--ease-flip);
@@ -58,20 +58,20 @@
 }
 
 /* =========================================================
-   FRONT OF BUNDLE: Single physical pile held by ONE paperclip:
-   Bottom = Wishes card | Middle = Ticket #2 | Top = Ticket #1
+   TICKETS SIDE: Wishes backing card + paperclip + 2 stacked slim tickets
+   Exact 1:1 mirror of Wishes side coordinates!
    ========================================================= */
 .clipped-wishes-backing {
   position: absolute;
-  top: 26px;
-  bottom: 24px;
+  top: 24px;
+  bottom: 20px;
   left: 16px;
   right: 16px;
   border-radius: 10px;
   background: linear-gradient(175deg, #fdfaf2 0%, var(--paper-light) 55%, var(--paper-base) 100%);
   border: 1px solid rgba(97, 44, 88, 0.26);
   box-shadow: var(--shadow-card);
-  transform: rotate(-2deg);
+  transform: rotate(-1.8deg);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -96,9 +96,10 @@
   color: var(--plum-soft);
 }
 
-/* ONE golden metallic paperclip gripping the card + tickets */
+/* ONE golden metallic paperclip — exact mirrored X & identical Y on both sides! */
 .bundle-paperclip {
   position: absolute;
+  top: 12px;
   width: 34px;
   height: auto;
   z-index: 10;
@@ -107,24 +108,22 @@
   user-select: none;
 }
 
-/* On Side 1 (Christmas Wishes card) */
+/* Side 1 (Christmas Wishes card) */
 .bundle-paperclip--wishes {
   left: 34px;
-  top: -10px;
-  transform: scaleX(-1) rotate(7deg);
+  transform: scaleX(-1) rotate(6deg);
 }
 
-/* On Side 2 (Open'er tickets reveal) */
+/* Side 2 (Open'er tickets reveal) */
 .bundle-paperclip--tickets {
-  top: 16px;
   right: 34px;
   transform: rotate(6deg);
 }
 
-/* Overlapping physical stack: Ticket #1 gripped directly by paperclip, Ticket #2 tucked right underneath */
+/* Overlapping physical stack: top: 64px matches .back-ticket-peek 1:1 */
 .tickets-stack {
   position: absolute;
-  top: 66px;
+  top: 64px;
   left: 0;
   right: 0;
   z-index: 4;
@@ -172,20 +171,15 @@
 .slim-ticket--1 {
   top: 0;
   z-index: 6;
-  transform: rotate(0deg);
-  transition: transform 620ms var(--ease-paper) 280ms;
-}
-
-.ticket-card.is-flipped .slim-ticket--1 {
   transform: rotate(-1.4deg);
 }
 
-/* Ticket #2 fans smoothly out from underneath Ticket #1 RIGHT when the recipient flips to the gift! */
+/* Ticket #2 tucked directly under Ticket #1 (exact 1:1 mirror of .back-ticket-peek--2, subtle tactile settle on flip) */
 .slim-ticket--2 {
   top: 0;
   z-index: 4;
-  transform: translate3d(0, 10px, 0) rotate(-0.8deg);
-  transition: transform 700ms cubic-bezier(0.22, 1.08, 0.36, 1) 340ms;
+  transform: translate3d(4px, 60px, 0) rotate(2.6deg);
+  transition: transform 620ms cubic-bezier(0.22, 1.08, 0.36, 1) 260ms;
   background:
     radial-gradient(
       circle at var(--sheen-x, 30%) var(--sheen-y, 70%),
@@ -209,7 +203,7 @@
 }
 
 .ticket-card.is-flipped .slim-ticket--2 {
-  transform: translate3d(4px, 74px, 0) rotate(3.4deg);
+  transform: translate3d(4px, 72px, 0) rotate(3.4deg);
 }
 
 .slim-ticket-art {
@@ -368,37 +362,60 @@
 }
 
 /* =========================================================
-   BACK OF BUNDLE: Full Christmas Wishes Card + stacked ticket edges peeking behind
+   WISHES SIDE: Full Christmas Wishes Card + EXACT 1:1 mirrored ticket backs behind
+   (Horizontal mirror of Ticket #1 & Ticket #2: coral/sunset on LEFT, deep indigo on RIGHT!)
    ========================================================= */
 .back-ticket-peek {
   position: absolute;
-  left: 2px;
-  right: 2px;
-  height: 146px;
-  border-radius: 10px;
-  background: linear-gradient(128deg, #1b205e 0%, #6a2782 58%, #df4568 100%);
+  top: 64px;
+  left: 0;
+  right: 0;
+  height: 154px;
+  border-radius: 11px;
   box-shadow: var(--shadow-ticket);
   pointer-events: none;
 }
 
+/* Exact 3D horizontal mirror of Ticket #1 (top: 64px, -1.4deg -> +1.4deg, coral LEFT -> indigo RIGHT) */
 .back-ticket-peek--1 {
-  top: 96px;
-  transform: rotate(2.4deg);
+  z-index: 1;
+  transform: rotate(1.4deg);
+  background: linear-gradient(
+    232deg,
+    #101748 0%,
+    #2a1e66 28%,
+    #6a2782 58%,
+    #d84168 85%,
+    #f28f4a 100%
+  );
 }
 
+/* Exact 3D horizontal mirror of Ticket #2 (+4px, +72px, +3.4deg -> -4px, +72px, -3.4deg) */
 .back-ticket-peek--2 {
-  top: 158px;
-  transform: rotate(-3.2deg);
+  z-index: 2;
+  transform: translate3d(-4px, 72px, 0) rotate(-3.4deg);
+  background: linear-gradient(
+    225deg,
+    #161f5e 0%,
+    #362476 30%,
+    #772b8d 60%,
+    #e0476c 88%,
+    #f69a52 100%
+  );
 }
 
+/* Exact 1:1 mirror of .clipped-wishes-backing (top: 24px, bottom: 20px, left/right: 16px, +1.8deg) */
 .wishes-card {
-  position: relative;
+  position: absolute;
+  top: 24px;
+  bottom: 20px;
+  left: 16px;
+  right: 16px;
   z-index: 4;
-  width: 92%;
-  height: 94%;
   border-radius: 10px;
-  padding: 14px;
+  padding: 12px;
   color: var(--ink-primary);
+  transform: rotate(1.8deg);
   background:
     radial-gradient(
       circle at var(--sheen-x, 30%) var(--sheen-y, 20%),
@@ -416,7 +433,7 @@
   flex: 1;
   border: 1px solid rgba(97, 44, 88, 0.3);
   border-radius: 5px;
-  padding: 20px 18px 16px;
+  padding: 15px 16px 13px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -440,17 +457,17 @@
 }
 
 .wishes-sprig {
-  width: 42px;
+  width: 34px;
   height: auto;
-  margin-bottom: 4px;
+  margin-bottom: 2px;
   transform: rotate(-16deg);
   pointer-events: none;
 }
 
 .wishes-kicker {
-  margin: 0 0 4px;
+  margin: 0 0 3px;
   font-family: var(--font-mono);
-  font-size: 0.56rem;
+  font-size: 0.54rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--plum-soft);
@@ -459,29 +476,43 @@
 .wishes-heading {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(1.62rem, 6.5vw, 2rem);
+  font-size: clamp(1.5rem, 6vw, 1.88rem);
   font-weight: 700;
   color: var(--plum-main);
-  line-height: 1.1;
+  line-height: 1.08;
 }
 
+/* Safe-centered scrollable wishes body (never clips top lines on short viewports!) */
 .wishes-body {
-  margin: 12px 0;
+  margin: 10px 0;
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 12px;
-  padding: 0 2px;
+  gap: 10px;
+  padding: 2px 2px;
+}
+
+.wishes-body::-webkit-scrollbar {
+  display: none;
+}
+
+.wishes-body p:first-child {
+  margin-top: auto;
+}
+
+.wishes-body p:last-child {
+  margin-bottom: auto;
 }
 
 .wishes-body p {
   margin: 0;
   font-family: var(--font-script);
-  font-size: clamp(1.32rem, 5.2vw, 1.54rem);
-  line-height: 1.36;
+  font-size: clamp(1.18rem, 4.6vw, 1.44rem);
+  line-height: 1.32;
   color: var(--ink-primary);
   text-align: center;
 }
