@@ -45,7 +45,8 @@ body {
 }
 
 /* =========================================================
-   Real Photographic Flat-Lay Gift-Wrapping Christmas Table
+   Real Photographic Flat-Lay Christmas Table (Unified Lighting)
+   Light source: soft warm daylight from top-left -> cast shadows down-right
    ========================================================= */
 .flatlay-decor {
   position: fixed;
@@ -53,6 +54,8 @@ body {
   pointer-events: none;
   z-index: 2;
   overflow: hidden;
+  /* Subtle shallow-DOF lens softness so outer table props sit naturally behind hero envelope */
+  filter: blur(0.35px);
 }
 
 .decor-item {
@@ -60,7 +63,52 @@ body {
   height: auto;
   user-select: none;
   -webkit-user-drag: none;
-  filter: drop-shadow(0 8px 14px rgba(54, 34, 18, 0.28));
+  /* Dual-layer realistic shadow: tight dark contact AO + soft directional cast shadow */
+  filter:
+    drop-shadow(1px 2px 2px rgba(42, 24, 12, 0.36))
+    drop-shadow(7px 10px 11px rgba(56, 36, 18, 0.24));
+}
+
+/* Flat low-profile objects (orange slice, cinnamon, satin bow) cast tighter, flatter shadows */
+.decor-orange-tr,
+.decor-cinnamon-tr,
+.decor-bow-bl {
+  filter:
+    drop-shadow(1px 1.5px 1.5px rgba(42, 24, 12, 0.38))
+    drop-shadow(4px 6px 7px rgba(56, 36, 18, 0.22));
+}
+
+/* Round glass baubles sit taller on the wood -> slightly stronger contact + directional shadow */
+.decor-bauble-tl,
+.decor-bauble-gold-br,
+.decor-bauble-plum-br {
+  filter:
+    drop-shadow(1.5px 3px 3px rgba(36, 18, 10, 0.42))
+    drop-shadow(9px 13px 14px rgba(52, 32, 16, 0.28));
+}
+
+/* Shared sunlight gradient & fine camera grain OVER both wood table AND props */
+.scene-atmosphere {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background:
+    radial-gradient(
+      ellipse at 22% 16%,
+      rgba(255, 249, 236, 0.22) 0%,
+      rgba(255, 246, 228, 0.04) 44%,
+      rgba(86, 56, 32, 0.14) 100%
+    );
+}
+
+.scene-atmosphere::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.14;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)' opacity='0.5'/%3E%3C/svg%3E");
 }
 
 /* TOP-LEFT: Spruce bough tucked tightly into the corner + pinecones + plum bauble */
@@ -85,18 +133,25 @@ body {
   transform: rotate(-16deg);
 }
 
-/* TOP-RIGHT: Small wrapped Christmas gift box + tucked pine sprig */
+/* TOP-RIGHT: Flat overhead dried orange slice + cinnamon sticks & star anise + spruce sprig */
 .decor-sprig-tr {
-  top: calc(4px + var(--safe-top) * 0.2);
-  right: 26px;
-  width: clamp(58px, 15vw, 76px);
-  transform: rotate(-132deg);
+  top: calc(-6px + var(--safe-top) * 0.2);
+  right: 16px;
+  width: clamp(66px, 17vw, 84px);
+  transform: rotate(-138deg);
 }
 
-.decor-gift-tr {
-  top: calc(24px + var(--safe-top) * 0.2);
-  right: -34px;
-  width: clamp(114px, 30vw, 146px);
+.decor-orange-tr {
+  top: calc(18px + var(--safe-top) * 0.2);
+  right: -24px;
+  width: clamp(82px, 21vw, 106px);
+  transform: rotate(14deg);
+}
+
+.decor-cinnamon-tr {
+  top: calc(48px + var(--safe-top) * 0.2);
+  right: 14px;
+  width: clamp(92px, 24vw, 118px);
   transform: rotate(-18deg);
 }
 
@@ -122,7 +177,7 @@ body {
   transform: rotate(15deg);
 }
 
-/* BOTTOM-RIGHT: Spruce bough tucked tightly into the corner + red & plum baubles */
+/* BOTTOM-RIGHT: Spruce bough tucked tightly into the corner + gold & plum matte glass baubles */
 .decor-spruce-br {
   bottom: calc(-56px + var(--safe-bottom) * 0.2);
   right: -52px;
@@ -130,16 +185,16 @@ body {
   transform: rotate(168deg);
 }
 
-.decor-bauble-red-br {
-  bottom: calc(2px + var(--safe-bottom) * 0.2);
-  right: -12px;
-  width: clamp(58px, 15vw, 74px);
+.decor-bauble-gold-br {
+  bottom: calc(4px + var(--safe-bottom) * 0.2);
+  right: -10px;
+  width: clamp(56px, 14.5vw, 72px);
   transform: rotate(14deg);
 }
 
 .decor-bauble-plum-br {
   bottom: calc(-18px + var(--safe-bottom) * 0.2);
-  right: 44px;
+  right: 42px;
   width: clamp(44px, 11.5vw, 56px);
   transform: rotate(-22deg);
 }
