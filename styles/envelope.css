@@ -324,22 +324,6 @@
   pointer-events: none;
 }
 
-.envelope-wave-border {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-.envelope-flap-trim {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
 .envelope-recipient {
   position: absolute;
   left: 50%;
@@ -547,18 +531,6 @@
   font-size: 0.47rem;
   font-weight: 700;
   letter-spacing: 0.04em;
-}
-
-/* Classic wavy purple postal cancellation lines crossing the stamp */
-.postmark-waves {
-  position: absolute;
-  top: 26px;
-  right: 12px;
-  width: 78px;
-  height: 30px;
-  opacity: 0.46;
-  transform: rotate(-7deg);
-  pointer-events: none;
 }
 
 .stage[data-state="opening"] .envelope-postage,
