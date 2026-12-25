@@ -4,7 +4,7 @@
  */
 window.GIFT_CONFIG = {
   // Imię i podpis na świątecznej kopercie
-  recipientName: "Kasiu",
+  recipientName: "Weroniko",
   envelopeNote: "Dla Weroniki",
   postmarkDate: "25.12.2026",
   postmarkLocation: "POCZTA ŚWIĄTECZNA",
@@ -14,7 +14,7 @@ window.GIFT_CONFIG = {
   ticket: {
     festivalName: "OPEN'ER FESTIVAL",
     passType: "1-DAY TICKET",
-    headliner: "THE NEIGHBOURHOOD",
+    headliner: "SĄSIEDZTWO",
     dayLabel: "PIĄTEK • MAIN STAGE", // zostaw "" jeśli zbędne
     date: "02.07.2027",
     gatesTime: "15:00",
