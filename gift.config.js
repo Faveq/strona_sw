@@ -5,8 +5,8 @@
 window.GIFT_CONFIG = {
   // Imię i podpis na świątecznej kopercie
   recipientName: "Kasiu",
-  envelopeNote: "Dla Kasi",
-  postmarkDate: "24.12.2026",
+  envelopeNote: "Dla Weroniki",
+  postmarkDate: "25.12.2026",
   postmarkLocation: "POCZTA ŚWIĄTECZNA",
   sealMonogram: "★",
 
@@ -14,9 +14,9 @@ window.GIFT_CONFIG = {
   ticket: {
     festivalName: "OPEN'ER FESTIVAL",
     passType: "1-DAY TICKET",
-    headliner: "Tame Impala",
-    dayLabel: "CZWARTEK • MAIN STAGE", // zostaw "" jeśli zbędne
-    date: "01.07.2027",
+    headliner: "THE NEIGHBOURHOOD",
+    dayLabel: "PIĄTEK • MAIN STAGE", // zostaw "" jeśli zbędne
+    date: "02.07.2027",
     gatesTime: "15:00",
     venue: "Lotnisko Gdynia-Kosakowo",
     city: "Gdynia",
@@ -28,10 +28,7 @@ window.GIFT_CONFIG = {
   // Życzenia świąteczne (pokazują się jako pierwsze po wyjęciu — bez zdradzania prezentu!)
   wishes: {
     heading: "Wesołych Świąt!",
-    paragraphs: [
-      "W środku zimy przesyłam Ci kawałek najcieplejszego letniego wieczoru nad morzem.",
-      "Nie mogę się doczekać wspólnej muzyki i dobrej energii — odwróć kartkę i zobacz, co przypiąłem z tyłu!",
-    ],
+    paragraphs: ["Wesołych świąt, mokrego jajka i takie tam.", "Kliknij"],
     signature: "— Bartek",
   },
 };

@@ -13,7 +13,7 @@ function setFieldText(fieldName, text) {
 }
 
 function hydrateContent(config) {
-  document.title = `Świąteczna niespodzianka — ${config.envelopeNote}`;
+  document.title = `Prezent`;
 
   setFieldText("envelope-note", config.envelopeNote);
   setFieldText("postmark-date", config.postmarkDate);
@@ -27,11 +27,11 @@ function hydrateContent(config) {
   setFieldText("ticket-venue", config.ticket.venue);
   setFieldText(
     "ticket-date-time",
-    `${config.ticket.date} • ${config.ticket.gatesTime}`
+    `${config.ticket.date} • ${config.ticket.gatesTime}`,
   );
   setFieldText(
     "ticket-peek-meta",
-    `${config.ticket.date} • ${config.ticket.city} • 2 bilety`
+    `${config.ticket.date} • ${config.ticket.city} • 2 bilety`,
   );
   setFieldText("ticket-serial-1", config.ticket.serials[0]);
   setFieldText("ticket-serial-2", config.ticket.serials[1]);
@@ -46,7 +46,7 @@ function hydrateContent(config) {
         const p = document.createElement("p");
         p.textContent = text;
         return p;
-      })
+      }),
     );
   }
 }
@@ -133,7 +133,7 @@ function init() {
     const sealRect = waxSeal.getBoundingClientRect();
     snow.burst(
       sealRect.left + sealRect.width / 2,
-      sealRect.top + sealRect.height / 2
+      sealRect.top + sealRect.height / 2,
     );
 
     const delay = reducedMotion.matches ? 60 : FLAP_OPEN_MS;
@@ -203,7 +203,7 @@ function init() {
     if (machine.getSnapshot().state !== STATES.REVEALED) return;
     const moved = Math.hypot(
       event.clientX - cardDownX,
-      event.clientY - cardDownY
+      event.clientY - cardDownY,
     );
     if (moved < TAP_SLOP_PX) {
       machine.toggleFlip();
@@ -220,7 +220,7 @@ function init() {
       ticketCard.style.setProperty("--sheen-x", `${x.toFixed(1)}%`);
       ticketCard.style.setProperty("--sheen-y", `${y.toFixed(1)}%`);
     },
-    { passive: true }
+    { passive: true },
   );
 
   btnReplay.addEventListener("click", () => {
